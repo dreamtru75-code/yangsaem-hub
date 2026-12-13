@@ -1,0 +1,15 @@
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/files/*.pptx
+  Content-Type: application/vnd.openxmlformats-officedocument.presentationml.presentation
+  Content-Disposition: attachment
+/files/*.docx
+  Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  Content-Disposition: attachment
+/files/*.xlsx
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment
+/files/*.pdf
+  Content-Type: application/pdf

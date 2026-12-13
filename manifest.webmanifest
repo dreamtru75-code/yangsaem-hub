@@ -1,0 +1,11 @@
+{
+  "name": "양쌤의 영양웹허브",
+  "short_name": "양쌤의 영양웹허브",
+  "description": "수업도, 자료도, 더 쉽고 빠르게!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}

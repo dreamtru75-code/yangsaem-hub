@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("yangsaem-hub-v1-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트 보관함</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBF2;--card:#fff;--ink:#3b3340;--sub:#8a8090;--line:#f1e8d8;--shadow:0 8px 24px rgba(120,90,60,.12);
+--y:#FFD93D;--o:#FF8C42;--p:#FF6B9D;--m:#3EC9C0;--v:#B47EE5;--b:#4DA6FF;
+--rainbow:linear-gradient(90deg,#FFD93D,#FF8C42,#FF6B9D,#B47EE5,#4DA6FF,#3EC9C0);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#241f2b;--card:#312a39;--ink:#f6efe6;--sub:#b9aec2;--line:#463d50;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#241f2b;--card:#312a39;--ink:#f6efe6;--sub:#b9aec2;--line:#463d50;--shadow:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background-color:var(--bg);
+background-image:radial-gradient(#FFD93D55 2px,transparent 2.5px),radial-gradient(#FF6B9D44 2px,transparent 2.5px),radial-gradient(#3EC9C044 2px,transparent 2.5px);
+background-size:48px 48px,48px 48px,48px 48px;background-position:0 0,24px 12px,12px 30px;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:300px;height:300px;background:var(--y);top:-80px;left:-80px}
+.b2{width:280px;height:280px;background:var(--p);top:30%;right:-100px;animation-delay:-4s}
+.b3{width:300px;height:300px;background:var(--m);bottom:-100px;left:20%;animation-delay:-8s}
+@keyframes float{50%{transform:translate(40px,-40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:22px 16px 80px}
+header{text-align:center;padding:18px 0 8px}
+h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(30px,7vw,44px);margin:0}
+.rb{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{height:5px;border-radius:999px;background:var(--rainbow);max-width:320px;margin:10px auto 6px}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.emo{display:inline-block;animation:bounce 1.8s ease-in-out infinite}
+.emo:nth-child(2){animation-delay:.3s}.emo:nth-child(3){animation-delay:.6s}.emo:nth-child(4){animation-delay:.9s}
+@keyframes bounce{50%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.bar{display:flex;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--o)}
+.search{flex:1;min-width:180px;border-radius:999px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--o);box-shadow:0 4px 0 #d96f2a;transition:transform .15s}
+button:hover{animation:wiggle .5s}button:active{transform:translateY(3px);box-shadow:none}
+button.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+button.mint{background:var(--m);box-shadow:0 4px 0 #2a9f97}
+button.pink{background:var(--p);box-shadow:0 4px 0 #d44c7e}
+button.sm{padding:7px 14px;font-size:13px}
+.status{text-align:center;font-size:12px;color:var(--sub);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;border-top:6px solid var(--c)}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card:active{transform:scale(.98)}
+.tag{display:inline-block;font-size:12px;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink);margin-bottom:8px}
+.card h3{font-family:'Jua',sans-serif;font-weight:400;font-size:21px;margin:0 0 6px}
+.card p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.card .hint{margin-top:10px;font-size:12px;color:var(--c);font-weight:700}
+.empty{text-align:center;color:var(--sub);padding:50px 10px;font-size:15px}
+.empty .big{font-size:56px;display:block;animation:bounce 1.8s infinite}
+.modal{position:fixed;inset:0;z-index:10;background:rgba(40,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:22px;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-top:6px solid var(--c,var(--y))}
+.sheet h2{font-family:'Jua',sans-serif;font-weight:400;margin:0 0 12px;font-size:24px}
+.sheet label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.sheet textarea{min-height:200px;resize:vertical;line-height:1.6}
+.full{white-space:pre-wrap;line-height:1.7;background:var(--bg);border-radius:18px;padding:14px 16px;font-size:14.5px;max-height:46vh;overflow:auto;border:2px dashed var(--line)}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:flex-end}
+.dots{display:flex;gap:8px;margin-top:6px}
+.dot{width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:none}
+.dot.sel{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:20;font-weight:700;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.back{display:inline-block;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card)}
+.back:hover{border-color:var(--o);color:var(--ink)}
+.err{color:#e0457b;font-size:13px;min-height:18px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <a class="back" href="/">← 양쌤의 영양웹허브</a>
+  <header>
+    <div style="font-size:34px"><span class="emo">🍎</span><span class="emo">🥦</span><span class="emo">🍊</span><span class="emo">🍓</span></div>
+    <h1><span class="rb">프롬프트 보관함</span></h1>
+    <div class="line"></div>
+    <p class="sub">카드를 톡! 누르면 프롬프트가 복사돼요 ✨</p>
+  </header>
+  <div class="bar">
+    <input class="search" id="q" placeholder="🔍 제목이나 내용으로 검색">
+    <button class="ghost" id="adminBtn">🔑 admin</button>
+    <button class="mint" id="addBtn" style="display:none">➕ 새 프롬프트</button>
+    <button class="pink" id="expBtn" style="display:none">📤 게시용 파일</button>
+    <button class="ghost" id="resetBtn" style="display:none">↩ 게시 목록으로</button>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><span class="big">🥑</span>아직 프롬프트가 없어요</div>
+</div>
+
+<div class="modal" id="mView"><div class="sheet" id="vSheet">
+  <span class="tag" id="vTag">프롬프트</span>
+  <h2 id="vTitle"></h2>
+  <div class="full" id="vText"></div>
+  <div class="row" id="vRow">
+    <button class="pink sm" id="vDel" style="display:none">🗑 삭제</button>
+    <button class="ghost sm" id="vEdit" style="display:none">✏️ 수정</button>
+    <button class="ghost sm" data-close>닫기</button>
+    <button class="mint sm" id="vCopy">📋 복사하기</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mEdit"><div class="sheet">
+  <h2 id="eHead">새 프롬프트 🍊</h2>
+  <label>앱 제목</label><input id="eTitle" maxlength="60" placeholder="예: 급식 알림장 만들기">
+  <label>프롬프트 내용</label><textarea id="eText" placeholder="프롬프트를 붙여넣어 주세요"></textarea>
+  <label>카드 색상</label><div class="dots" id="dots"></div>
+  <div class="err" id="eErr"></div>
+  <div class="row"><button class="ghost sm" data-close>취소</button><button class="mint sm" id="eSave">💾 저장</button></div>
+</div></div>
+
+<div class="modal" id="mPw"><div class="sheet">
+  <h2>관리자 입장 🔑</h2>
+  <input id="pw" type="password" inputmode="numeric" placeholder="비밀번호">
+  <div class="err" id="pwErr"></div>
+  <div class="row"><button class="ghost sm" data-close>취소</button><button class="sm" id="pwOk">입장</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PW="7817", COLORS=["#FFD93D","#FF8C42","#FF6B9D","#3EC9C0","#B47EE5","#4DA6FF"];
+const EMO=["🍎","🥦","🍊","🍓","🥕","🍋"];
+let mode="", shared=null, items=[], admin=false, editing=null, curId=null, selColor=COLORS[0], col=null;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1600)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+try{admin=sessionStorage.getItem("pb_admin")==="1"}catch(e){}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=items.filter(i=>!q||(i.title+" "+i.text).toLowerCase().includes(q));
+  $("grid").innerHTML=list.map(i=>{const ci=Math.max(0,COLORS.indexOf(i.color));return `<div class="card" data-id="${i.id}" style="--c:${i.color||COLORS[0]}"><span class="tag">${EMO[ci]} 프롬프트</span><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p><div class="hint">👆 눌러서 보기 · 복사</div></div>`}).join("");
+  $("empty").style.display=list.length?"none":"block";
+  $("addBtn").style.display=admin?"":"none";
+  $("expBtn").style.display=$("resetBtn").style.display=(admin&&mode==="static")?"":"none";
+  $("adminBtn").textContent=admin?"🔓 관리자 모드 끄기":"🔑 admin";
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok;
+}
+function open(m){$(m).classList.add("on")}
+function close(m){$(m).classList.remove("on")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.closest(".modal").id));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)close(m.id)}));
+
+$("grid").onclick=async e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  const it=items.find(i=>i.id===c.dataset.id);if(!it)return;
+  curId=it.id;
+  $("vSheet").style.setProperty("--c",it.color);$("vTitle").textContent=it.title;$("vText").textContent=it.text;
+  $("vDel").style.display=$("vEdit").style.display=admin?"":"none";
+  open("mView");
+  if(await copyText(it.text))toast("복사됐어요! 붙여넣기 하세요 📋");
+};
+$("vCopy").onclick=async()=>{const it=items.find(i=>i.id===curId);if(it)toast(await copyText(it.text)?"복사됐어요! 📋":"복사 실패 - 직접 선택해 주세요")};
+$("q").oninput=render;
+
+$("adminBtn").onclick=()=>{
+  if(admin){admin=false;try{sessionStorage.removeItem("pb_admin")}catch(e){}refreshItems();render();toast("관리자 모드 종료");return}
+  $("pw").value="";$("pwErr").textContent="";open("mPw");setTimeout(()=>$("pw").focus(),50);
+};
+function tryPw(){
+  if($("pw").value===PW){admin=true;try{sessionStorage.setItem("pb_admin","1")}catch(e){}close("mPw");refreshItems();render();toast("관리자 모드 🔓")}
+  else $("pwErr").textContent="비밀번호가 달라요 🥲";
+}
+$("pwOk").onclick=tryPw;$("pw").onkeydown=e=>{if(e.key==="Enter")tryPw()};
+
+function buildDots(){$("dots").innerHTML=COLORS.map(c=>`<button class="dot ${c===selColor?"sel":""}" data-c="${c}" style="background:${c}"></button>`).join("")}
+$("dots").onclick=e=>{const d=e.target.closest(".dot");if(!d)return;selColor=d.dataset.c;buildDots()};
+$("addBtn").onclick=()=>{editing=null;$("eHead").textContent="새 프롬프트 🍊";$("eTitle").value="";$("eText").value="";selColor=COLORS[Math.floor(Math.random()*6)];buildDots();$("eErr").textContent="";open("mEdit")};
+$("vEdit").onclick=()=>{const it=items.find(i=>i.id===curId);if(!it)return;editing=it.id;$("eHead").textContent="프롬프트 수정 ✏️";$("eTitle").value=it.title;$("eText").value=it.text;selColor=it.color;buildDots();$("eErr").textContent="";close("mView");open("mEdit")};
+
+/* ---- storage: shared db when available, localStorage fallback ---- */
+const LS="pb_prompts_v1";
+function lsLoad(){try{items=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){items=[]}render()}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){}}
+async function saveItem(d){
+  if(col){
+    if(editing)await col.doc(editing).update(d);
+    else await col.add({...d,createdAt:Date.now()});
+  }else{
+    if(editing){const it=items.find(i=>i.id===editing);Object.assign(it,d)}
+    else items.unshift({id:"l"+Date.now(),...d,createdAt:Date.now()});
+    lsSave();render();
+  }
+}
+async function delItem(id){
+  if(col)await col.doc(id).delete();else{items=items.filter(i=>i.id!==id);lsSave();render()}
+}
+$("eSave").onclick=async()=>{
+  const title=$("eTitle").value.trim(),text=$("eText").value;
+  if(!title||!text.trim()){$("eErr").textContent="제목과 프롬프트를 모두 입력해 주세요";return}
+  try{await saveItem({title,text,color:selColor});close("mEdit");toast("저장됐어요 🎉")}
+  catch(e){$("eErr").textContent="저장에 실패했어요. 다시 시도해 주세요"}
+};
+$("vDel").onclick=async()=>{
+  if(!confirm("이 프롬프트를 삭제할까요?"))return;
+  try{await delItem(curId);close("mView");toast("삭제했어요")}catch(e){toast("삭제 실패")}
+};
+
+function readLocal(){try{const t=localStorage.getItem(LS);return t===null?null:JSON.parse(t)}catch(e){return null}}
+function updateStatus(){
+  $("status").textContent=admin?"✏️ 관리자 편집 중 · 끝나면 '📤 게시용 파일'을 받아 허브 폴더에 올리면 모두에게 반영돼요":"🌈 모두가 같은 목록을 봐요";
+}
+function refreshItems(){
+  if(mode!=="static")return;
+  const local=readLocal();
+  items=(admin&&Array.isArray(local))?local:(shared||[]);
+  updateStatus();render();
+}
+async function loadShared(){
+  try{const r=await fetch("prompts.json",{cache:"no-store"});if(!r.ok)throw 0;const a=await r.json();return Array.isArray(a)?a:[]}catch(e){return null}
+}
+$("expBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prompts.json";document.body.appendChild(a);a.click();a.remove();
+  toast("prompts.json 저장됨 📤 허브의 같은 이름 파일과 바꿔서 올려요");
+};
+$("resetBtn").onclick=()=>{
+  if(!confirm("이 기기에서 고친 내용을 버리고, 게시된 목록으로 되돌릴까요?"))return;
+  try{localStorage.removeItem(LS)}catch(e){}refreshItems();toast("게시된 목록으로 되돌렸어요");
+};
+(async function init(){
+  render();
+  let db=null;
+  try{db=await claude.use("db")}catch(e){}
+  if(db){
+    col=db.collection("prompts");
+    $("status").textContent="🌈 모두가 같은 목록을 봐요";
+    col.onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));render()},
+      ()=>{col=null;$("status").textContent="이 기기에만 저장돼요";lsLoad()});
+  }else{
+    shared=await loadShared();
+    if(shared===null){$("status").textContent="이 기기에만 저장돼요";lsLoad();return}
+    mode="static";refreshItems();
+  }
+})();
+</script>
+</body>
+</html>

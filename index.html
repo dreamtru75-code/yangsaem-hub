@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hubhub-89d.pages.dev/">
+<meta property="og:title" content="양쌤의 영양웹허브">
+<meta property="og:site_name" content="양쌤의 영양웹허브">
+<meta property="og:description" content="수업도, 자료도, 더 쉽고 빠르게!">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://hubhub-89d.pages.dev/preview-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hubhub-89d.pages.dev/preview-v3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>양쌤의 영양웹허브</title>
+<meta name="application-name" content="양쌤의 영양웹허브">
+<meta name="apple-mobile-web-app-title" content="양쌤의 영양웹허브">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=localStorage.getItem("yangsaem-hub-v1-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#ffffff;--side:#f6fbfe;--sidebg:linear-gradient(180deg,#eef8ff 0%,#fff5fa 55%,#effcf5 100%);--panel:#ffffff;--ink:#2b2350;--sub:#7d7aa0;--line:#ebe6f6;--acc:#ff7a59;--accsoft:#fff3d6;--notetx:#8a5a00;--dark:#2b2350;--onDark:#fff;--w1:#ffe6f1;--w2:#dff8ef;--w3:#fff1cc;--dot:#ffe9dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16132b;--side:#1c1936;--sidebg:linear-gradient(180deg,#1d1a3a 0%,#26193a 55%,#16283a 100%);--panel:#221f40;--ink:#f1eeff;--sub:#aaa6d0;--line:#34305a;--acc:#ff8a6b;--accsoft:#3a3220;--notetx:#ffd98a;--dark:#f1eeff;--onDark:#16132b;--w1:#3a1f46;--w2:#173a3a;--w3:#3a3217;--dot:#2a2750}}
+:root[data-theme="dark"]{--bg:#16132b;--side:#1c1936;--sidebg:linear-gradient(180deg,#1d1a3a 0%,#26193a 55%,#16283a 100%);--panel:#221f40;--ink:#f1eeff;--sub:#aaa6d0;--line:#34305a;--acc:#ff8a6b;--accsoft:#3a3220;--notetx:#ffd98a;--dark:#f1eeff;--onDark:#16132b;--w1:#3a1f46;--w2:#173a3a;--w3:#3a3217;--dot:#2a2750}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+input,select,button{font:inherit;color:var(--ink)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;align-items:center;gap:12px;padding:11px 22px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{flex:none;display:block}
+h1{margin:0;font-size:clamp(18px,2.4vw,25px);font-weight:900;letter-spacing:-.6px;line-height:1.2}
+.tag{color:var(--sub);font-size:11px;opacity:.5;white-space:nowrap}
+.topr{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{width:230px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+#q:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.btn{border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer;background:var(--panel);color:var(--ink);font-weight:700;font-size:14px}
+.btn.add{background:var(--dark);border-color:var(--dark);color:var(--onDark);white-space:nowrap}
+#add{display:none}
+body.mgr #add{display:inline-block}
+.lockbtn{border:1px solid transparent;background:transparent;color:var(--sub);border-radius:99px;padding:8px 12px;font-size:15px;cursor:pointer;opacity:.55}
+.lockbtn:hover{opacity:1;background:var(--panel);border-color:var(--line)}
+.sparkle{text-align:center;font-size:12pt;font-weight:800;letter-spacing:.02em;line-height:1.35;padding:2px 4px 14px;background:linear-gradient(100deg,#ff9a3c 0%,#ff5f8d 25%,#b58cf0 50%,#3bbfd9 75%,#ff9a3c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shimmer 3.2s linear infinite,twinkle 2.4s ease-in-out infinite;word-break:keep-all}
+@keyframes shimmer{to{background-position:-250% 0}}
+@keyframes twinkle{0%,100%{opacity:.55;filter:drop-shadow(0 0 0 #ffd23f00)}50%{opacity:1;filter:drop-shadow(0 0 6px #ffd23faa)}}
+@media (prefers-reduced-motion:reduce){.sparkle{animation:none;opacity:1}}
+.grid.shelf{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.bk{position:relative;display:flex;flex-direction:column;gap:7px;padding:10px 10px 12px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.bk:hover{transform:translateY(-3px);box-shadow:0 12px 24px #3a2a1a24}
+.bk .cv{position:relative;border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:0 6px 14px #2a1a0a33,inset 6px 0 8px -4px #0003;background:#fff;aspect-ratio:1/1.414}
+.bk .cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#0003,#0000);z-index:1}
+.bk .cv img{display:block;width:100%;height:100%;object-fit:cover}
+.bk b{display:block;font-size:15px;font-weight:800;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+.bk .meta{text-align:center;color:var(--ac);font-weight:700}
+.bk .star{top:14px;left:14px;background:#fffc;z-index:2}
+.bk .tools{position:absolute;right:6px;top:14px;z-index:2}
+.infobtn{font-size:17px;font-weight:900;padding:6px 13px;font-family:inherit}
+.lockbtn .l2{display:none;font-size:13px;font-weight:700}
+body.mgr .lockbtn{opacity:1;border-color:var(--line);background:var(--panel)}
+body.mgr .lockbtn .l1{display:none}
+body.mgr .lockbtn .l2{display:inline}
+.mgronly{display:none}
+body.mgr .mgronly{display:block}
+body:not(.mgr) .tools{display:none!important}
+.btn.add:hover{filter:brightness(1.15)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.body{display:grid;grid-template-columns:224px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);height:calc(100vh - 62px);overflow-y:auto;padding:16px 14px 30px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.lab{margin:16px 6px 4px;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--acc)}
+.tab{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-align:left;font-size:15px;font-weight:500;transition:background .15s}
+.tab:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.tab .bd{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--line) 80%,transparent);color:var(--sub);font-size:13px;font-weight:800}
+.tab .nm{flex:1;min-width:0;word-break:keep-all;line-height:1.3}
+.tab small{margin-left:auto;color:var(--sub);font-size:12px;font-weight:700}
+.tab.on{background:var(--panel);border-color:var(--line);font-weight:800;box-shadow:0 2px 8px #3a2a1a14}
+.tab.on .bd{background:var(--acc);color:#fff}
+.tab.all{background:var(--acc);color:#fff;font-weight:800;font-size:15px;padding:14px 16px;border-radius:14px}
+.tab.all small{color:#fff;opacity:.85}
+.tab.all.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+main{padding:20px 20px 50px;min-width:0}
+.usenote{margin:34px auto 6px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub);opacity:.85}
+.usenote b{color:#d9534f}
+#gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);background-image:var(--sidebg)}
+body.gated{overflow:hidden}
+#gate .gbox{max-width:380px;width:100%;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 24px;box-shadow:0 18px 50px rgba(120,90,160,.18)}
+#gate .glogo{font-size:42px;line-height:1}
+#gate h2{margin:10px 0 6px;font-size:22px}
+#gate p{margin:0 0 18px;font-size:14px;color:var(--sub);line-height:1.6}
+#gate .gbtn{display:none;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:#3c4043;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+#gate .gbtn b{font-size:18px;color:#4285f4}
+#gate .gbtn:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#gmsg{min-height:20px;margin-top:12px;font-size:13px;color:#d9534f}
+#gate small{display:block;margin-top:14px;font-size:11.5px;color:var(--sub);line-height:1.55}
+
+.note{background:var(--accsoft);color:var(--notetx);border-radius:12px;padding:9px 16px;font-size:14px;margin-bottom:4px}
+section{margin-top:28px;padding:16px 16px 20px;border-radius:22px;background:color-mix(in srgb,var(--ac) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 24%,var(--bg))}
+.note+section{margin-top:22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--ac)}
+.shr{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.shr h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.3}
+.cnt{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.card{position:relative;display:flex;align-items:center;gap:8px;min-height:80px;padding:10px 10px 10px 11px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 22px #3a2a1a1c}
+.emo{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ac) 16%,var(--panel))}
+.tx{min-width:0;flex:1}
+.tx b{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere}
+.meta{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{position:absolute;top:4px;left:5px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sub);font-size:17px;line-height:1;cursor:pointer;opacity:.5;z-index:1}
+.star:hover{opacity:1;background:var(--bg)}
+.star.on{opacity:1;color:#e8a317}
+.tools{position:absolute;top:-13px;right:8px;display:none;gap:4px;padding:3px;border-radius:11px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 12px #3a2a1a22}
+.card:hover .tools,.card:focus-within .tools{display:flex}
+@media (hover:none){.tools{display:flex}}
+.tools button{border:0;background:transparent;border-radius:8px;width:30px;height:28px;cursor:pointer;font-size:13px}
+.tools button:hover{background:var(--bg)}
+.gh{display:flex;align-items:center;gap:10px;margin:22px 2px 10px;font-size:16px;font-weight:700;color:var(--ink)}
+.shr+.gh{margin-top:6px}
+.gh::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ac) 28%,transparent);order:3}
+.gh em{font-style:normal;font-size:12px;font-weight:600;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:1px 9px;order:2}
+.card.drag{opacity:.35;transform:scale(.97)}
+.card.ol{box-shadow:-6px 0 0 var(--ac)}
+.card.or{box-shadow:6px 0 0 var(--ac)}
+section.over{outline:3px dashed var(--ac);outline-offset:8px;border-radius:16px}
+.empty{color:var(--sub);padding:20px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:16px;font-size:14px}
+dialog{border:1px solid var(--line);border-radius:22px;padding:24px;max-width:420px;width:92%;background:var(--panel);color:var(--ink);box-shadow:0 24px 60px #0005}
+dialog::backdrop{background:#1c1b1a66}
+dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--sub);font-weight:500}
+dialog input,dialog select{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.row{display:flex;gap:8px;margin-top:18px;justify-content:flex-end}
+.it{display:flex;gap:6px;align-items:center;margin-top:6px}
+dialog .it input{flex:1 1 0;min-width:0;width:auto;padding:8px 10px}
+.fnm{flex:1 1 0;min-width:0;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.pk{display:flex;gap:12px;align-items:center;width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left}
+.pk:hover{border-color:var(--acc)}
+.pk b{display:block;font-size:14px}
+.pk i{font-style:normal;font-size:11px;color:var(--sub)}
+@media (max-width:1679px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:1399px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1115px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px 11px;gap:9px}.emo{width:36px;height:36px;font-size:20px}}
+@media (max-width:980px){section{padding:14px 12px 18px;border-radius:18px}
+.top{padding:10px 14px;gap:8px 10px;flex-wrap:wrap}.tag{display:none}h1{white-space:nowrap;font-size:20px}.topr{margin-left:auto}.btn.add{padding:9px 14px}
+.body{display:block}
+.side{position:static;height:auto;flex-direction:row;overflow-x:auto;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+.sparkle{white-space:nowrap;flex:none;align-self:center;padding:0 10px}
+.lab{display:none}
+.tab{flex:none;width:auto;white-space:nowrap;padding:9px 12px}
+.tab .nm{flex:none}
+.tab.all{padding:10px 14px}
+main{padding:16px 14px 44px}
+}
+
+/* ===== 컬러풀 화이트 테마 ===== */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 440px at 92% -4%,var(--w1) 0,transparent 70%),radial-gradient(580px 440px at -4% 104%,var(--w2) 0,transparent 70%),radial-gradient(540px 400px at 104% 92%,var(--w3) 0,transparent 70%),radial-gradient(var(--dot) 1.3px,transparent 1.7px) 0 0/28px 28px}
+.top{padding-top:16px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.top::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ffd23f,#ff8a3d,#ff5f8d,#9b7be8,#4aa3f0,#2bbfb0)}
+h1{background:linear-gradient(90deg,#ff8a3d,#ff5f8d 38%,#9b7be8 68%,#1fb5c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{opacity:.6}
+.fruits{font-size:19px;letter-spacing:5px;margin-left:8px;white-space:nowrap}
+.side{background:var(--sidebg)}
+.tab.all{background:linear-gradient(135deg,#ff9a3c,#ff5f8d);box-shadow:0 6px 16px #ff5f8d40}
+.tab.all.on{box-shadow:0 0 0 3px #ff5f8d44,0 6px 16px #ff5f8d40}
+.tab .bd{background:color-mix(in srgb,var(--ac,#ff8a3d) 16%,var(--panel));color:color-mix(in srgb,var(--ac,#ff8a3d) 78%,var(--ink))}
+.tab.on{background:var(--panel);border-color:color-mix(in srgb,var(--ac,#ff8a3d) 42%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--ac,#ff8a3d) 22%,transparent)}
+.tab.on .bd{background:var(--ac,#ff8a3d);color:#fff}
+.btn.add{background:linear-gradient(135deg,#ff9a3c,#ff5f8d);border-color:transparent;color:#fff;box-shadow:0 6px 16px #ff5f8d40}
+.btn.add:hover{filter:brightness(1.06)}
+section{background:color-mix(in srgb,var(--ac) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.eyebrow{color:color-mix(in srgb,var(--ac) 78%,var(--ink))}
+.cnt,.gh em{background:color-mix(in srgb,var(--ac) 14%,var(--panel));color:color-mix(in srgb,var(--ac) 78%,var(--ink));border-color:color-mix(in srgb,var(--ac) 32%,transparent)}
+.gh{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ac);box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 12%,transparent)}
+.card:hover{border-color:var(--ac);box-shadow:0 12px 26px color-mix(in srgb,var(--ac) 28%,transparent)}
+.emo{background:color-mix(in srgb,var(--ac) 16%,var(--panel))}
+.star.on{color:#ffb800}
+@media (max-width:980px){.fruits{display:none}}
+
+
+/* ===== 밝은/어두운 화면 전환 ===== */
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+.themebtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:17px;line-height:1;padding:0;box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 10%,transparent)}
+.themebtn:hover{transform:scale(1.08)}
+
+/* ===== 오른쪽 끝까지 이어지는 과일 줄 ===== */
+.fruits{flex:1 1 0;min-width:0;height:38px;row-gap:30px;margin-left:16px;letter-spacing:0;font-size:23px;white-space:normal;display:flex;flex-wrap:wrap;overflow:hidden;justify-content:space-around;align-content:flex-start}
+.fruits span{flex:none;width:38px;height:38px;display:grid;place-items:center;animation:fruitBob 3s ease-in-out infinite}
+@keyframes fruitBob{0%,100%{transform:translateY(2px) rotate(-6deg) scale(1)}50%{transform:translateY(-6px) rotate(6deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.fruits span{animation:none}}
+@media (max-width:980px){.fruits{display:none}}
+
+/* ===== 디자인 시스템: 폰트 · 무지개 라인/하이라이트 ===== */
+h1,.shr h2,.gh>span,.tab.all .nm{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+h1{font-size:clamp(23px,2.8vw,30px);letter-spacing:0}
+.shr h2{font-size:27px;letter-spacing:0;padding:0 6px;background-image:linear-gradient(90deg,#ffd23f77,#ff8a3d77,#ff5f8d77,#9b7be877,#4aa3f077,#2bbfb077);background-size:100% 42%;background-repeat:no-repeat;background-position:0 92%}
+.gh>span{font-size:19px;letter-spacing:0}
+.gh::after{height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd23f,#ff8a3d,#ff5f8d,#9b7be8,#4aa3f0,#2bbfb0);opacity:.55}
+.tab.all .nm{font-size:18px}
+@media (max-width:980px){.shr h2{font-size:24px}}
+
+/* ===== 로고 회전 ===== */
+.logo{animation:logoSpin 7s linear infinite;transform-origin:50% 50%;will-change:transform}
+@keyframes logoSpin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-label="로그인"><div class="gbox"><div class="glogo">🌈</div><h2>영양쌤의 웹허브</h2><p>구글 계정으로 로그인하면<br>들어올 수 있어요.</p><button id="gbtn" class="gbtn" type="button"><b>G</b> 구글로 로그인</button><div id="gmsg">로그인 확인 중…</div><small>⚠️ 유료 API·Firebase를 사용 중입니다.<br><b>배포 · 게시 · 공유 금지!</b></small></div></div>
+
+<header class="top">
+<svg class="logo" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><g stroke-width="2.8" stroke-linecap="round"><line x1="22.00" y1="16.00" x2="30.00" y2="16.00" stroke="#ffd23f"/><line x1="21.20" y1="19.00" x2="28.12" y2="23.00" stroke="#ff9a3c"/><line x1="19.00" y1="21.20" x2="23.00" y2="28.12" stroke="#ff6b6b"/><line x1="16.00" y1="22.00" x2="16.00" y2="30.00" stroke="#ff5f8d"/><line x1="13.00" y1="21.20" x2="9.00" y2="28.12" stroke="#c26be8"/><line x1="10.80" y1="19.00" x2="3.88" y2="23.00" stroke="#9b7be8"/><line x1="10.00" y1="16.00" x2="2.00" y2="16.00" stroke="#4aa3f0"/><line x1="10.80" y1="13.00" x2="3.88" y2="9.00" stroke="#2bbfb0"/><line x1="13.00" y1="10.80" x2="9.00" y2="3.88" stroke="#4fbf6f"/><line x1="16.00" y1="10.00" x2="16.00" y2="2.00" stroke="#a6d64a"/><line x1="19.00" y1="10.80" x2="23.00" y2="3.88" stroke="#ffb347"/><line x1="21.20" y1="13.00" x2="28.12" y2="9.00" stroke="#ff7a59"/></g></svg>
+<h1>영양쌤의 웹허브</h1><div class="fruits" id="fruits" aria-hidden="true"></div>
+<div class="topr">
+<input id="q" type="text" hidden autocomplete="off">
+<button class="btn add" id="add">＋ 새 앱 추가</button>
+<button class="themebtn" id="theme" title="밝은 화면 / 어두운 화면" aria-label="밝은 화면과 어두운 화면 바꾸기">🌙</button>
+<button class="lockbtn infobtn" id="info" title="이 웹허브 소개" aria-label="이 웹허브 소개">!</button>
+<button class="lockbtn" id="lock" title="관리자 인증"><span class="l1">🔒</span><span class="l2">🔓 관리 종료</span></button>
+</div>
+</header>
+<div class="body">
+<aside class="side">
+<div class="sparkle">✨ 영양의 역량을 키우는 공간 ✨</div>
+<button class="tab all" data-c="즐겨찾기"><span>⭐</span><span class="nm">즐겨찾기</span><small data-n></small></button>
+<div class="lab">분류</div>
+<button class="tab" data-c="수업앱" style="--ac:#ff8a3d"><span class="bd">1</span><span class="nm">수업앱</span><small data-n></small></button>
+<button class="tab" data-c="급식관리앱" style="--ac:#4fbf6f"><span class="bd">2</span><span class="nm">급식관리앱</span><small data-n></small></button>
+<button class="tab" data-c="허브꾸러미" style="--ac:#9b7be8"><span class="bd">3</span><span class="nm">허브꾸러미</span><small data-n></small></button>
+<button class="tab" data-c="서류/문서관리앱" style="--ac:#f5b800"><span class="bd">4</span><span class="nm">서류/문서관리앱</span><small data-n></small></button>
+<button class="tab" data-c="식생활교육관 홈페이지" style="--ac:#1fb5c4"><span class="bd">5</span><span class="nm">식생활교육관 홈페이지</span><small data-n></small></button>
+<button class="tab" data-c="참고사이트" style="--ac:#ff6b9a"><span class="bd">6</span><span class="nm">참고사이트</span><small data-n></small></button>
+</aside>
+<main id="main"></main>
+</div>
+
+<dialog id="dlg">
+<h3 id="dt" style="margin:0">새 앱 추가</h3>
+<label>앱 이름</label><input id="fn">
+<label>링크·파일 (여러 개 가능, 파일은 30MB 이하)</label>
+<div id="its"></div>
+<div class="addrow"><button type="button" class="btn sm" id="addl">＋ 링크 추가</button><button type="button" class="btn sm" id="addf">＋ 파일 추가</button><input id="ff" type="file" multiple hidden></div>
+<label>분류</label>
+<select id="fc"><option>수업앱</option><option>급식관리앱</option><option>허브꾸러미</option><option>서류/문서관리앱</option><option>식생활교육관 홈페이지</option><option>참고사이트</option></select>
+<label>주제 (선택, 같은 주제끼리 묶여요)</label><input id="fg" list="gl" placeholder="예: 🥦 채소" autocomplete="off"><datalist id="gl"></datalist>
+<label>이모지 (선택)</label><input id="fe" maxlength="4" placeholder="🥦">
+<div class="row"><button class="btn" id="cx">취소</button><button class="btn add" id="ok">저장</button></div>
+</dialog>
+
+<div id="toast" style="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#4a4458;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px">아직 주소가 등록되지 않은 앱이에요 🌱</div>
+<dialog id="cfm">
+<h3 style="margin:0">🗑 앱 삭제</h3>
+<p id="cfmt" style="margin:12px 0 0"></p>
+<div class="row"><button class="btn" id="cfmno">취소</button><button class="btn add" id="cfmok" style="background:#c9553a;border-color:#c9553a;color:#fff">삭제</button></div>
+</dialog>
+<dialog id="pk">
+<h3 id="pkt" style="margin:0 0 4px"></h3>
+<div id="pkl"></div>
+<div class="row"><button class="btn" id="pkc">닫기</button></div>
+</dialog>
+<dialog id="about">
+<h3 style="margin:0 0 10px">ℹ️ 이 웹허브는요</h3>
+<div style="font-size:14px;line-height:1.75">
+<p style="margin:0 0 8px">이 웹은 <b>양선희 영양교사</b>가 제작하고 운영합니다.</p>
+<p style="margin:0 0 8px">수업과 급식 업무에 쓰려고 직접 만든 앱과 자료를 한곳에 모았습니다.</p>
+<p style="margin:0 0 8px">허브에 연결된 앱·자료·사이트(캔바, 패들렛, 유튜브, 정부·기관 사이트 등)의 저작권은 각 제작자와 운영 기관에 있습니다.</p>
+<p style="margin:0 0 8px">이 허브와 안의 자료는 교육 목적으로만 사용해 주세요. 허락 없이 복제·배포하거나 영리 목적으로 쓰는 것을 금합니다.</p>
+<p style="margin:0;color:var(--sub);font-size:13px">© 2026 양선희. All rights reserved.</p>
+<p id="who" style="margin:10px 0 0;color:var(--sub);font-size:12.5px;display:none"></p>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn add" id="aboutc">닫기</button></div>
+</dialog>
+<dialog id="pw">
+<h3 style="margin:0">🔒 인증코드 입력</h3>
+<label>관리 기능을 쓰려면 인증코드를 입력하세요</label>
+<input id="pwi" type="password" inputmode="numeric" autocomplete="off">
+<div id="pwe" style="color:#e0577e;font-size:13px;min-height:18px;margin-top:6px"></div>
+<div class="row" style="margin-top:6px"><button class="btn" id="pwc">취소</button><button class="btn add" id="pwo">확인</button></div>
+</dialog>
+<script>
+const CATS={"수업앱":{e:"📚",ac:"#ff8a3d"},"급식관리앱":{e:"🍚",ac:"#4fbf6f"},"허브꾸러미":{e:"🧺",ac:"#9b7be8"},"서류/문서관리앱":{e:"🗂️",ac:"#f5b800"},"식생활교육관 홈페이지":{e:"🏡",ac:"#1fb5c4"},"참고사이트":{e:"🔖",ac:"#ff6b9a"}};
+const TINTS=["#ffd6e3","#ffe9b8","#cdeedb","#cfe4ff","#e3d4ff"];
+const U={"메모리카드(저탄소)":"files/memory-card-low-carbon.pptx","마인드 레시피":"https://conversationwithcook.netlify.app/","식품구성자전거":"files/food-pyramid-bicycle.pptx","영양상담일지":"https://consultant-yang.netlify.app/","학교급식 운영평가": "https://wunyoungpyunga-eacape.netlify.app/", "제6차 학교급식위생": "https://haccp-master.netlify.app/", "위생관리지침 6차 마스터": "https://hygiene-master.ai.studio/", "급식 수량 계산기": "https://servingcalculator.netlify.app/", "교차오염 zero 식중독": "https://script.google.com/macros/s/AKfycbwv2pZ6mExE1_YH-KeUYTq9HQGRIwExOMfk8_-lpEpNGdL2znAXlyKQqjr93cJiUxo9/exec", "나라장터 물품등록": "https://script.google.com/macros/s/AKfycbxlMc1kZmrSrUV_HHRPoeuBiyFMHEFnCdQNq8e9PM0RcS6HjA8728tElwjbEv0bBlcLjA/exec", "음식물 쓰레기": "https://trashmanagement.netlify.app/", "주간 위생 및 청소·시설": "https://verdant-lily-82c1db.netlify.app/", "식생활교육관 재고관리": "https://inspiring-seahorse-4c5976.netlify.app/", "키쑥쑥 몸튼튼": "https://script.google.com/macros/s/AKfycbx6HjvRYRIqSATxRgm0af-VqepyRCwoFOJs_YnYU_PddjYvXXHfFH3iQP6tNPZG3zZQeg/exec", "랜덤 명언 & 3D 주사위": "https://famous-words.netlify.app/", "어린이신문": "https://newspaper20260929.netlify.app/", "식품첨가물 방탈출": "https://escaperoom-additive2026.netlify.app/", "말랑말랑 채소 분류": "https://dikin3036.my.canva.site/260711", "영양소의 종류와 기능": "https://script.google.com/macros/s/AKfycbwhYAsnrq7PCPe68k5EExn7X0Df0WgYdpYDCi9lnMSqzDPcTsMlRE81936lzxKYvYYcnA/exec", "식중독에 걸린 카리": "https://script.google.com/macros/s/AKfycbxqouwkRt3VkRP7fo9zEUWeFzziPyEoeOEIFg8IqGjbR-Yp4ustBLS9nCvlcttEySJR/exec", "코드네임 뉴트리": "https://script.google.com/macros/s/AKfycby65TyVdTlUFtpZ-BeRJiN6mVK4r0Su1rEwipgebIoQcPgG_F07mllkrFKGLdr8gr3eTg/exec", "교직원 퇴직 시뮬레이터": "https://retirement-date2026.netlify.app/"};
+const D=(n,c,e)=>({n,c,e,u:U[n]||""});
+const DEFAULT=[
+D("학교급식 운영평가","급식관리앱","📋"),D("제6차 학교급식위생","급식관리앱","🧼"),D("위생관리지침 6차 마스터","급식관리앱","🏅"),
+D("급식 수량 계산기","급식관리앱","🧮"),D("교차오염 zero 식중독","급식관리앱","🚫"),D("나라장터 물품등록","급식관리앱","🛒"),{n:"업무일지",c:"급식관리앱",e:"📒",items:[{u:"https://script.google.com/macros/s/AKfycbzNyzZsNc4HhdBkhVeGRP6e0KcL03deviB5dTgGTzrzKPSUiWf8_m29TmXw3Ru0s4Ny8A/exec",name:""}]},
+D("음식물 쓰레기","서류/문서관리앱","♻️"),D("영양상담일지","서류/문서관리앱","📝"),
+D("키쑥쑥 몸튼튼","식생활교육관 홈페이지","💪"),D("랜덤 명언 & 3D 주사위","기타앱","🎲"),{n:"영양탐험퀴즈",c:"수업앱",e:"🧭",items:[{u:"https://explore-nutri.dikin.workers.dev/",name:""}]},D("어린이신문","수업앱","📰"),{n:"식품구성자전거",c:"수업앱",e:"🚲",items:[{u:"https://bicycle-food2026.netlify.app/",name:"식품구성자전거 앱"},{u:"files/food-pyramid-bicycle.pptx",name:"식품구성자전거 PPT"}]},D("메모리카드(저탄소)","수업앱","🃏"),
+D("식품첨가물 방탈출","수업앱","🔐"),D("말랑말랑 채소 분류","수업앱","🥦"),{n:"영양소의 종류와 기능",c:"수업앱",e:"🥕",items:[{u:"https://script.google.com/macros/s/AKfycbwhYAsnrq7PCPe68k5EExn7X0Df0WgYdpYDCi9lnMSqzDPcTsMlRE81936lzxKYvYYcnA/exec",name:"영양소의 종류와 기능 앱"},{u:"files/nutrient-workshop.pptx",name:"영양소 공방 PPT"}]},
+D("식중독에 걸린 카리","수업앱","🦠"),D("코드네임 뉴트리","수업앱","🕵️"),{n:"단어박스",c:"수업앱",e:"🔤",items:[{u:"files/word-box.pptx",name:"단어박스 PPT"}]},{n:"냠냠! 채소 월드컵",c:"수업앱",e:"🏆",items:[{u:"https://worldcup-vegetabe2026.netlify.app/",name:""}]},{n:"영양표시탐험보드",c:"수업앱",e:"🔍",items:[{u:"https://boardgame2026.netlify.app/",name:""}]},{n:"식품알레르기플립북",c:"수업앱",e:"📖",items:[{u:"https://heyzine.com/flip-book/23867b3f8f.html",name:""}]},{n:"푸드마일리지",c:"수업앱",e:"🚚",items:[{u:"https://carbon-footage.netlify.app/",name:"푸드마일리지 앱"},{u:"files/table-crisis.pdf",name:"식탁의 위기 PDF"}]},{n:"Mizou챗봇",c:"수업앱",e:"🤖",items:[{u:"https://mizou.com/login-thread?ID=XzIs7oK4SML69L2uMKFLlIEIYg366513XlNHbVWMCpM-150054",name:""}]},{n:"구름톡",c:"수업앱",e:"☁️",items:[{u:"https://wordcloud.dikin.workers.dev/",name:""}]},D("교직원 퇴직 시뮬레이터","기타앱","🧓"),D("마인드 레시피","기타앱","🍳"),{n:"오늘의 발표자 뽑기",c:"기타앱",e:"🎤",items:[{u:"https://random-presenter.netlify.app/",name:""}]},{n:"스마트 판서앱",c:"기타앱",e:"🖊️",items:[{u:"https://whiteboard2026.netlify.app/",name:""}]},{n:"내신관리학습앱",c:"기타앱",e:"📊",items:[{u:"https://my-score.dikin.workers.dev/",name:""}]},{n:"캔바",c:"참고사이트",e:"🎨",items:[{u:"https://www.canva.com/",name:""}]},{n:"패들렛",c:"참고사이트",e:"📌",items:[{u:"https://padlet.com/",name:""}]},{n:"블루킷",c:"참고사이트",e:"🎮",items:[{u:"https://www.blooket.com/",name:""}]},{n:"MIZOU",c:"참고사이트",e:"💬",items:[{u:"https://mizou.com/",name:""}]}
+];
+const KEY="yangsaem-hub-v1";
+let apps,cat="전체",edit=-1;
+try{apps=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(apps))apps=DEFAULT;
+try{if(!localStorage.getItem(KEY+"-m1")){apps.forEach(a=>{if(a.n==="키쑥쑥 몸튼튼")a.c="식생활교육관 홈페이지"});localStorage.setItem(KEY+"-m1","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m2")){apps.forEach(a=>{if(a.n==="랜덤 명언 & 3D 주사위")a.c="기타앱"});localStorage.setItem(KEY+"-m2","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m3")){apps.forEach(a=>{if(!a.u&&U[a.n])a.u=U[a.n]});localStorage.setItem(KEY+"-m3","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m4")){apps=apps.filter(a=>a.n!=="주간 위생 및 청소·시설"&&a.n!=="식생활교육관 재고관리");localStorage.setItem(KEY+"-m4","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m5")){apps.forEach(a=>{if(a.n==="음식물 쓰레기")a.c="서류/문서관리앱"});if(!apps.some(a=>a.n==="영양상담일지"))apps.push({n:"영양상담일지",c:"서류/문서관리앱",e:"📝",u:U["영양상담일지"]});localStorage.setItem(KEY+"-m5","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m6")){apps.forEach(a=>{if(a.n==="랜덤 명언 & 3D 주사위")a.u="https://famous-words.netlify.app/"});localStorage.setItem(KEY+"-m6","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m7")){apps.forEach(a=>{if(a.n==="말랑말랑 채소 분류"&&!a.f)a.u="https://dikin3036.my.canva.site/260711"});localStorage.setItem(KEY+"-m7","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m8")){[["식품구성자전거","🚲"]].forEach(([n,e])=>{if(!apps.some(a=>a.n===n))apps.push({n,c:"수업앱",e,u:U[n]})});localStorage.setItem(KEY+"-m8","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m9")){if(!apps.some(a=>a.n==="마인드 레시피"))apps.push({n:"마인드 레시피",c:"기타앱",e:"🍳",u:"https://conversationwithcook.netlify.app/"});localStorage.setItem(KEY+"-m9","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m10")){apps=apps.filter(a=>a.n!=="메모리카드 (저탄소)");localStorage.setItem(KEY+"-m10","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m11")){const x=apps.find(a=>a.n==="메모리카드(저탄소)");if(x){if(!x.f)x.u="files/memory-card-low-carbon.pptx"}else apps.push({n:"메모리카드(저탄소)",c:"수업앱",e:"🃏",u:"files/memory-card-low-carbon.pptx"});localStorage.setItem(KEY+"-m11","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m12")){const gone=apps.filter(a=>a.n==="메모리카드 PPT(저탄소)");apps=apps.filter(a=>a.n!=="메모리카드 PPT(저탄소)");localStorage.setItem(KEY+"-m12","1");localStorage.setItem(KEY,JSON.stringify(apps));setTimeout(()=>gone.forEach(a=>{if(a.f)fdel(a.f.id).catch(()=>{})}),0)}}catch(e){}
+const norm=()=>{let ch=false;apps.forEach(a=>{if(!Array.isArray(a.items)){a.items=[];if(a.f)a.items.push({fid:a.f.id,fname:a.f.name,ftype:a.f.type||"",name:""});else if(a.u)a.items.push({u:a.u,name:""});delete a.u;delete a.f;ch=true}else if("u" in a||"f" in a){delete a.u;delete a.f;ch=true}});if(ch)try{localStorage.setItem(KEY,JSON.stringify(apps))}catch(e){}};
+norm();
+try{if(!localStorage.getItem(KEY+"-m20")){const x=apps.find(a=>a.n==="둥근말 마법 냄비");if(x&&x.items)x.items.forEach(i=>{if(i.u==="https://roundword.netlify.app/")i.u="https://share.gemini.google/JapAaVPGNiBo"});localStorage.setItem(KEY+"-m20","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m18")){if(!apps.some(a=>a.n==="영양표시탐험보드")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"영양표시탐험보드",c:"수업앱",e:"🔍",items:[{u:"https://boardgame2026.netlify.app/",name:""}]})}localStorage.setItem(KEY+"-m18","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m19")){apps.forEach(a=>{if(a.n==="마트 정글 속 영양표시 탐험당")a.n="영양표시탐험보드"});localStorage.setItem(KEY+"-m19","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m17")){
+ const x=apps.find(a=>a.n==="랜덤 명언 & 3D 주사위");if(x&&x.items)x.items.forEach(i=>{if(i.u==="https://bible-creative.netlify.app/")i.u="https://famous-words.netlify.app/"});
+ const add=(n,c,e,u)=>{if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c===c)last=k});apps.splice(last+1,0,{n,c,e,items:[{u,name:""}]})};
+ add("냠냠! 채소 월드컵","수업앱","🏆","https://worldcup-vegetabe2026.netlify.app/");add("오늘의 발표자 뽑기","기타앱","🎤","https://random-presenter.netlify.app/");
+ localStorage.setItem(KEY+"-m17","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m16")){if(!apps.some(a=>a.n==="둥근말 마법 냄비")){let last=-1;apps.forEach((a,k)=>{if(a.c==="기타앱")last=k});apps.splice(last+1,0,{n:"둥근말 마법 냄비",c:"기타앱",e:"🍲",items:[{u:"https://share.gemini.google/JapAaVPGNiBo",name:""}]})}localStorage.setItem(KEY+"-m16","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m15")){const x=apps.find(a=>a.n==="식품구성자전거");if(x&&x.items)x.items.forEach(i=>{if(i.u==="https://bicycle-food.netlify.app/")i.u="https://bicycle-food2026.netlify.app/"});localStorage.setItem(KEY+"-m15","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m14")){if(!apps.some(a=>a.n==="단어박스")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"단어박스",c:"수업앱",e:"🔤",items:[{u:"files/word-box.pptx",name:"단어박스 PPT"}]})}localStorage.setItem(KEY+"-m14","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m13")){const x=apps.find(a=>a.n==="식품구성자전거");if(x){x.items=x.items||[];if(!x.items.some(i=>i.u==="https://bicycle-food2026.netlify.app/"))x.items.unshift({u:"https://bicycle-food2026.netlify.app/",name:"식품구성자전거 앱"});x.items.forEach(i=>{if(i.u&&/^files\//i.test(i.u)&&!i.name)i.name="식품구성자전거 PPT"})}localStorage.setItem(KEY+"-m13","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m21")){apps=apps.filter(a=>a.n!=="둥근말 마법 냄비");localStorage.setItem(KEY+"-m21","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m22")){if(!apps.some(a=>a.n==="스마트 판서앱")){let last=-1;apps.forEach((a,k)=>{if(a.c==="기타앱")last=k});apps.splice(last+1,0,{n:"스마트 판서앱",c:"기타앱",e:"🖊️",items:[{u:"https://whiteboard2026.netlify.app/",name:""}]})}localStorage.setItem(KEY+"-m22","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m23")){if(!apps.some(a=>a.n==="식품알레르기플립북")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"식품알레르기플립북",c:"수업앱",e:"📖",items:[{u:"https://heyzine.com/flip-book/23867b3f8f.html",name:""}]})}localStorage.setItem(KEY+"-m23","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m24")){const x=apps.find(a=>a.n==="식품알레르기플립북");if(x&&x.items)x.items.forEach(i=>{if(i.u==="https://heyzine.com/flip-book/23867b3f8f.html#page/8")i.u="https://heyzine.com/flip-book/23867b3f8f.html"});localStorage.setItem(KEY+"-m24","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m25")){if(!apps.some(a=>a.n==="푸드마일리지")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"푸드마일리지",c:"수업앱",e:"🚚",items:[{u:"https://carbon-footage.netlify.app/",name:""}]})}localStorage.setItem(KEY+"-m25","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m26")){const x=apps.find(a=>a.n==="푸드마일리지");if(x&&x.items)x.items.forEach(i=>{if(i.u==="https://cheery-croissant-231646.netlify.app/")i.u="https://carbon-footage.netlify.app/"});localStorage.setItem(KEY+"-m26","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m27")){if(!apps.some(a=>a.n==="Mizou챗봇")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"Mizou챗봇",c:"수업앱",e:"🤖",items:[{u:"https://mizou.com/login-thread?ID=XzIs7oK4SML69L2uMKFLlIEIYg366513XlNHbVWMCpM-150054",name:""}]})}localStorage.setItem(KEY+"-m27","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m28")){apps.forEach(a=>{if(a.n==="미주챗봇")a.n="Mizou챗봇"});localStorage.setItem(KEY+"-m28","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m29")){if(!apps.some(a=>a.n==="업무일지")){let last=-1;apps.forEach((a,k)=>{if(a.c==="급식관리앱")last=k});apps.splice(last+1,0,{n:"업무일지",c:"급식관리앱",e:"📒",items:[{u:"https://script.google.com/macros/s/AKfycbzNyzZsNc4HhdBkhVeGRP6e0KcL03deviB5dTgGTzrzKPSUiWf8_m29TmXw3Ru0s4Ny8A/exec",name:""}]})}localStorage.setItem(KEY+"-m29","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m30")){if(!apps.some(a=>a.n==="영양탐험퀴즈")){const first=apps.findIndex(a=>a.c==="수업앱");apps.splice(first<0?apps.length:first,0,{n:"영양탐험퀴즈",c:"수업앱",e:"🧭",items:[{u:"https://explore-nutri.dikin.workers.dev/",name:""}]})}localStorage.setItem(KEY+"-m30","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m31")){
+ const g=n=>apps.find(a=>a.n===n);
+ const addItem=(n,it,first)=>{const x=g(n);if(!x)return;x.items=x.items||[];if(!x.items.some(i=>i.u===it.u)){if(first&&x.items[0]&&!x.items[0].name)x.items[0].name=first;x.items.push(it)}};
+ const q=g("영양탐험퀴즈");if(q&&q.items)q.items.forEach(i=>{if(i.u&&i.u.indexOf("sites.google.com/view/nutritionist260820")>=0)i.u="https://explore-nutri.dikin.workers.dev/"});
+ addItem("영양소의 종류와 기능",{u:"files/nutrient-workshop.pptx",name:"영양소 공방 PPT"},"영양소의 종류와 기능 앱");
+ addItem("푸드마일리지",{u:"files/table-crisis.pdf",name:"식탁의 위기 PDF"},"푸드마일리지 앱");
+ if(!g("구름톡")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"구름톡",c:"수업앱",e:"☁️",items:[{u:"https://wordcloud.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m31","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m32")){const x=apps.find(a=>a.n==="푸드마일리지");if(x&&x.items)x.items.forEach(i=>{if(i.u==="files/table-crisis.pptx"){i.u="files/table-crisis.pdf";i.name="식탁의 위기 PDF"}});localStorage.setItem(KEY+"-m32","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m33")){[["캔바","🎨","https://www.canva.com/"],["패들렛","📌","https://padlet.com/"],["블루킷","🎮","https://www.blooket.com/"],["MIZOU","💬","https://mizou.com/"]].forEach(([n,e,u])=>{if(!apps.some(a=>a.n===n))apps.push({n,c:"참고사이트",e,items:[{u,name:""}]})});localStorage.setItem(KEY+"-m33","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m34")){
+ const G=[["🥕 영양소·식품구성", ["영양소의 종류와 기능", "식품구성자전거", "영양표시탐험보드", "영양탐험퀴즈"]], ["🔐 방탈출·게임", ["식품첨가물 방탈출", "식중독에 걸린 카리", "코드네임 뉴트리"]], ["🥦 채소", ["말랑말랑 채소 분류", "냠냠! 채소 월드컵"]], ["🛡️ 식품안전", ["식품알레르기플립북", "어린이신문"]], ["🌍 환경·저탄소", ["푸드마일리지", "메모리카드(저탄소)"]], ["🧰 수업 도구", ["구름톡", "단어박스", "Mizou챗봇"]]];const gi={},ni={};G.forEach(([g,ns],a)=>ns.forEach((n,b)=>{gi[n]=[a,g];ni[n]=b}));
+ apps.forEach(a=>{if(a.c==="수업앱"&&!a.g&&gi[a.n])a.g=gi[a.n][1]});
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const rank=a=>{const e=gi[a.n];return e?e[0]*100+ni[a.n]:900};
+ const sorted=idx.map(k=>apps[k]).map((a,k)=>({a,k})).sort((x,y)=>rank(x.a)-rank(y.a)||x.k-y.k).map(x=>x.a);
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m34","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m35")){
+ const x=apps.find(a=>a.n==="영양표시탐험보드"&&a.c==="수업앱");
+ if(x){x.g="🏷️ 영양표시";const from=apps.indexOf(x);apps.splice(from,1);let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g==="🥕 영양소·식품구성")last=k});if(last<0)apps.splice(from,0,x);else apps.splice(last+1,0,x)}
+ localStorage.setItem(KEY+"-m35","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m36")){const x=apps.find(a=>a.n==="푸드마일리지");if(x&&x.items)x.items.forEach(i=>{if(i.u==="files/table-crisis.pdf"||i.u==="files/table-crisis.pptx"){i.u="files/earth-tray.pdf";i.name="지구를 구하는 식판 PDF"}});localStorage.setItem(KEY+"-m36","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m37")){if(!apps.some(a=>a.n==="내신관리학습앱")){let last=-1;apps.forEach((a,k)=>{if(a.c==="기타앱")last=k});apps.splice(last+1,0,{n:"내신관리학습앱",c:"기타앱",e:"📊",items:[{u:"https://my-score.dikin.workers.dev/",name:""}]})}localStorage.setItem(KEY+"-m37","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m38")){if(!apps.some(a=>a.n==="식품첨가물 퀴즈앱")){let at=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g==="🏷️ 영양표시")at=k});if(at<0)apps.forEach((a,k)=>{if(a.c==="수업앱")at=k});apps.splice(at+1,0,{n:"식품첨가물 퀴즈앱",c:"수업앱",g:"🧪 식품첨가물",e:"🧪",items:[{u:"https://additive-explore.dikin.workers.dev/",name:""}]})}localStorage.setItem(KEY+"-m38","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m39")){
+ const T="🧰 수업 도구";
+ const place=x=>{const i=apps.indexOf(x);if(i>=0)apps.splice(i,1);let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===T)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,x)};
+ ["오늘의 발표자 뽑기","스마트 판서앱"].forEach(n=>{const x=apps.find(a=>a.n===n);if(x){x.c="수업앱";x.g=T;place(x)}});
+ if(!apps.some(a=>a.n==="과제 갤러리"))place({n:"과제 갤러리",c:"수업앱",g:T,e:"🖼️",items:[{u:"https://student-gallery.dikin.workers.dev/",name:""}]});
+ localStorage.setItem(KEY+"-m39","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m40")){
+ const x=apps.find(a=>a.n==="단어박스");
+ if(x){const i=apps.indexOf(x);apps.splice(i,1);x.c="수업앱";x.g="🍽️ 식사예절";
+  let at=apps.findIndex(a=>a.c==="수업앱"&&a.g==="🧰 수업 도구");
+  if(at<0){at=0;apps.forEach((a,k)=>{if(a.c==="수업앱")at=k+1})}
+  apps.splice(at,0,x)}
+ localStorage.setItem(KEY+"-m40","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m42")){
+ const T="🧰 수업 도구";
+ const R={"과제 갤러리":0,"오늘의 발표자 뽑기":1,"스마트 판서앱":2,"Mizou챗봇":98,"구름톡":99};
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===T)idx.push(k)});
+ const sorted=idx.map((k,j)=>({a:apps[k],j})).sort((x,y)=>(R[x.a.n]??50)-(R[y.a.n]??50)||x.j-y.j).map(x=>x.a);
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m42","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m43")){
+ const T="🧰 수업 도구";
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]);
+ const order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m43","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m44")){
+ const T="🧰 수업 도구",N="🏷️ 영양표시·식품첨가물";
+ apps.forEach(a=>{if(a.c==="수업앱"&&(a.g==="🏷️ 영양표시"||a.g==="🧪 식품첨가물"))a.g=N});
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]);
+ const order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m44","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m45")){
+ const T="🧰 수업 도구";
+ [["코드네임 뉴트리","🥕 영양소·식품구성"],["식중독에 걸린 카리","🛡️ 식품안전"],["식품첨가물 방탈출","🏷️ 영양표시·식품첨가물"]].forEach(([n,g])=>{
+  const x=apps.find(a=>a.n===n&&a.c==="수업앱");if(!x)return;
+  apps.splice(apps.indexOf(x),1);x.g=g;
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===g)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,x)});
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]),order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m45","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m46")){apps.forEach(a=>{if(a.c==="기타앱")a.c="허브꾸러미"});localStorage.setItem(KEY+"-m46","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m47")){
+ const G="🍽️ 식사예절과 전통음식";
+ apps.forEach(a=>{if(a.c==="수업앱"&&a.g==="🍽️ 식사예절")a.g=G});
+ if(!apps.some(a=>a.n==="전통음식")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"전통음식",c:"수업앱",g:G,e:"🥘",items:[{u:"https://canva.link/ndtubrlejdcp777",name:""}]})}
+ localStorage.setItem(KEY+"-m47","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m48")){
+ if(!apps.some(a=>a.n==="유튜브")){
+  const at=apps.findIndex(a=>a.n==="블루킷");
+  const x={n:"유튜브",c:"참고사이트",e:"📺",items:[{u:"https://www.youtube.com/@%EC%B9%B4%EB%A6%AC%EB%82%98-z7c",name:""}]};
+  if(at>=0)apps.splice(at+1,0,x);else apps.push(x)}
+ localStorage.setItem(KEY+"-m48","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m49")){apps.forEach(a=>{if(a.n==="유튜브 내 채널")a.n="유튜브"});
+ try{const f=favs();if(f.includes("유튜브 내 채널"))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x==="유튜브 내 채널"?"유튜브":x)))}catch(e){}
+ localStorage.setItem(KEY+"-m49","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m50")){
+ const G="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="세계음식")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"세계음식",c:"수업앱",g:G,e:"🌏",items:[{u:"https://canva.link/9oqz1161ta574e0",name:"세계음식 (캔바)"},{u:"files/world-food-card.pdf",name:"소개카드 PDF"}]})}
+ localStorage.setItem(KEY+"-m50","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m51")){
+ const T="🧰 수업 도구";
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]),order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m51","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m52")){
+ const G="🏷️ 영양표시·식품첨가물";
+ if(!apps.some(a=>a.n==="영양표시 슬라이드")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"영양표시 슬라이드",c:"수업앱",g:G,e:"🎞️",items:[{u:"https://canva.link/g8qsytdabgbe72n",name:""}]})}
+ localStorage.setItem(KEY+"-m52","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-pbox1")){
+ if(!apps.some(a=>a.n==="프롬프트 보관함")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});
+  const x={n:"프롬프트 보관함",c:"허브꾸러미",e:"🍊",items:[{u:"https://claude.ai/artifact/JisfvkNUR8M7RDHDuJzbAp",name:""}]};
+  if(last>=0)apps.splice(last+1,0,x);else apps.push(x)}
+ localStorage.setItem(KEY+"-pbox1","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m53")){
+ const CL="https://claude.ai/artifact/JisfvkNUR8M7RDHDuJzbAp",MY="apps/prompt-box/";
+ let x=apps.find(a=>a.n==="프롬프트 보관함");
+ if(!x){x={n:"프롬프트 보관함",c:"허브꾸러미",e:"🍊",items:[]};let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ x.items=x.items||[];
+ if(!x.items.some(i=>i.u===MY)){
+  const keep=x.items.filter(i=>i.u&&i.u!==MY).map(i=>({...i,name:i.u===CL?"실시간 공유 버전 (Claude)":i.name}));
+  x.items=[{u:MY,name:"프롬프트 보관함"}].concat(keep)}
+ localStorage.setItem(KEY+"-m53","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m54")){
+ const x=apps.find(a=>a.n==="프롬프트 보관함");
+ if(x){x.items=(x.items||[]).filter(i=>!(i.u&&i.u.indexOf("claude.ai/artifact/JisfvkNUR8M7RDHDuJzbAp")>=0));
+  if(!x.items.some(i=>i.u==="apps/prompt-box/"))x.items.unshift({u:"apps/prompt-box/",name:"프롬프트 보관함"});
+  if(x.items.length===1)x.items[0].name=""}
+ localStorage.setItem(KEY+"-m54","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m55")){
+ let x=apps.find(a=>a.n==="프롬프트 보관함"||a.n==="프롬프트 저장소");
+ if(!x){x={n:"프롬프트 저장소",c:"허브꾸러미",e:"🍊",items:[]};let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ x.n="프롬프트 저장소";x.items=[{u:"https://prompt-storage.dikin.workers.dev/",name:""}];
+ localStorage.setItem(KEY+"-m55","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m56")){
+ const add=(n,G,e,u)=>{if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n,c:"수업앱",g:G,e,items:[{u,name:""}]})};
+ add("전통음식 지뢰찾기","🍽️ 식사예절과 전통음식","💣","https://bomb-finding.dikin.workers.dev/");
+ add("에코 브레이커 (벽돌깨기)","🌍 환경·저탄소","🧱","https://brick-breaker.dikin.workers.dev/");
+ const T="🧰 수업 도구";
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]),order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ const pr=apps.find(a=>a.n==="프롬프트 저장소");if(pr){pr.n="영양쌤의 프롬프트 저장소";try{const f=favs();if(f.includes("프롬프트 저장소"))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x==="프롬프트 저장소"?"영양쌤의 프롬프트 저장소":x)))}catch(e){}}
+ localStorage.setItem(KEY+"-m56","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m57")){
+ const g=apps.find(a=>a.n==="과제 갤러리");
+ if(g){g.n="영양식생활수업 과제 갤러리";g.items=[{u:"https://student-gallery.dikin.workers.dev/",name:""}];
+  try{const f=favs();if(f.includes("과제 갤러리"))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x==="과제 갤러리"?"영양식생활수업 과제 갤러리":x)))}catch(e){}}
+ localStorage.setItem(KEY+"-m57","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m58")){
+ const N="프롬프트저장소",O=["영양쌤의 프롬프트 저장소","프롬프트 저장소","프롬프트 보관함"];
+ const g=apps.find(a=>O.includes(a.n));
+ if(g){const old=g.n;g.n=N;g.items=[{u:"https://prompt-storage.dikin.workers.dev/",name:""}];
+  try{const f=favs();if(f.includes(old))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x===old?N:x)))}catch(e){}}
+ localStorage.setItem(KEY+"-m58","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m59")){
+ const O="에코 브레이커 (벽돌깨기)",N="탄소깨기";
+ const g=apps.find(a=>a.n===O);
+ if(g){g.n=N;try{const f=favs();if(f.includes(O))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x===O?N:x)))}catch(e){}}
+ localStorage.setItem(KEY+"-m59","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m60")){
+ const G="🥦 채소";
+ if(!apps.some(a=>a.n==="그림자게임")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"그림자게임",c:"수업앱",g:G,e:"🥕",items:[{u:"files/shadow-game.pptx",name:"그림자게임 PPT"}]})}
+ const T="🧰 수업 도구";
+ const idx=[];apps.forEach((a,k)=>{if(a.c==="수업앱")idx.push(k)});
+ const list=idx.map(k=>apps[k]),order=[],map={};
+ list.forEach(a=>{const g=a.g||"";if(!map[g]){map[g]=[];order.push(g)}map[g].push(a)});
+ const cls=g=>g===""?4:g===T?3:map[g].length>=3?0:map[g].length===1?2:1;
+ const gs=order.map((g,j)=>({g,j})).sort((x,y)=>cls(x.g)-cls(y.g)||x.j-y.j).map(x=>x.g);
+ const sorted=[].concat(...gs.map(g=>map[g]));
+ idx.forEach((k,j)=>{apps[k]=sorted[j]});
+ localStorage.setItem(KEY+"-m60","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m61")){
+ const f=favs();["단어박스","메모리카드(저탄소)"].forEach(n=>{if(apps.some(a=>a.n===n)&&!f.includes(n))f.push(n)});
+ localStorage.setItem(KEY+"-fav",JSON.stringify(f));
+ localStorage.setItem(KEY+"-m61","1")}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m62")){
+ const x=apps.find(a=>a.n==="영양표시 슬라이드");
+ if(x)x.items=[{u:"files/nutrition-label-slides.pdf",name:""}];
+ localStorage.setItem(KEY+"-m62","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m63")){
+ const OLD="🛡️ 식품안전",NEW="🛡️ 식품안전과 건강",M="🍽️ 식사예절과 전통음식";
+ apps.forEach(a=>{if(a.c==="수업앱"&&a.g===OLD)a.g=NEW});
+ const add=(n,G,e,items)=>{if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n,c:"수업앱",g:G,e,items})};
+ add("서양식 식사예절",M,"🍴",[{u:"https://canva.link/mpdbi4c5ygk7xpv",name:""}]);
+ add("음식물의 소화",NEW,"🍙",[{u:"files/digestion.pdf",name:""}]);
+ localStorage.setItem(KEY+"-m63","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m64")){
+ const M="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="젓가락 시뮬레이션")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===M)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"젓가락 시뮬레이션",c:"수업앱",g:M,e:"🥢",items:[{u:"https://chopstick.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m64","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m65")){
+ const M="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="급식예절 OX")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===M)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"급식예절 OX",c:"수업앱",g:M,e:"⭕",items:[{u:"https://canva.link/mpdsp78gv0twk0l",name:""}]})}
+ localStorage.setItem(KEY+"-m65","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m66")){
+ const M="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="급식왕 아케이드")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===M)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"급식왕 아케이드",c:"수업앱",g:M,e:"🕹️",items:[{u:"https://arcade.padlet.com/game/ZRKM5ZzvKA?link_shared=1",name:""}]})}
+ localStorage.setItem(KEY+"-m66","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m67")){
+ const M="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="급식예절(투닝)")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===M)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"급식예절(투닝)",c:"수업앱",g:M,e:"🎬",items:[{u:"files/school-lunch-manners.pdf",name:""}]})}
+ localStorage.setItem(KEY+"-m67","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m68")){
+ [["엠티처","📚","https://e.m-teacher.co.kr/pages/ele/Main.mrn"],["T셀파","🧑‍🏫","https://ele.tsherpa.co.kr/curri/E-curri_list.html?semester=1&grade=1&curri=E-curri01-ton-A_2024"]].forEach(([n,e,u])=>{
+  if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});
+  const x={n,c:"참고사이트",e,items:[{u,name:""}]};if(last<0)apps.push(x);else apps.splice(last+1,0,x)});
+ localStorage.setItem(KEY+"-m68","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m69")){
+ [["학생평가지원포털","📝","https://stas.moe.go.kr/cmn/main"],["국가교육과정정보센터","🏫","https://ncic.re.kr/edu/localCurriculum/list.do?searchCategory=061"]].forEach(([n,e,u])=>{
+  if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});
+  const x={n,c:"참고사이트",e,items:[{u,name:""}]};if(last<0)apps.push(x);else apps.splice(last+1,0,x)});
+ localStorage.setItem(KEY+"-m69","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m70")){
+ [["학교급식 통합플랫폼","🍱","https://www.sfic.go.kr/sfic/sfic-ui-u036-detail?bbscttId=2566"]].forEach(([n,e,u])=>{
+  if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});
+  const x={n,c:"참고사이트",e,items:[{u,name:""}]};if(last<0)apps.push(x);else apps.splice(last+1,0,x)});
+ localStorage.setItem(KEY+"-m70","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m71")){
+ const G="🌍 환경·저탄소";
+ if(!apps.some(a=>a.n==="푸드마일리지 아케이드")){
+  const x={n:"푸드마일리지 아케이드",c:"수업앱",g:G,e:"🕹️",items:[{u:"https://arcade.padlet.com/game/yjNVRwRZj4?link_shared=1",name:""}]};
+  const at=apps.findIndex(a=>a.n==="탄소깨기");
+  if(at>=0)apps.splice(at,0,x);else{let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,x)}}
+ localStorage.setItem(KEY+"-m71","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m72")){
+ const G="🥦 채소";
+ if(!apps.some(a=>a.n==="채소분류")){
+  const x={n:"채소분류",c:"수업앱",g:G,e:"🥕",items:[{u:"files/vegetable-explore-slides.pdf",name:"채소 탐험 슬라이드 PDF"},{u:"files/vegetable-explore-worksheet.png",name:"채소 탐험 활동지"}]};
+  let first=-1;apps.forEach((a,k)=>{if(first<0&&a.c==="수업앱"&&a.g===G)first=k});
+  if(first>=0)apps.splice(first,0,x);else apps.push(x)}
+ localStorage.setItem(KEY+"-m72","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m73")){
+ const x=apps.find(a=>a.n==="채소분류");
+ if(x)(x.items||[]).forEach(i=>{if(i.u==="files/vegetable-explore-worksheet.png"){i.u="files/vegetable-explore-worksheet.pdf";i.name="채소 탐험 활동지 PDF"}});
+ localStorage.setItem(KEY+"-m73","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m74")){
+ if(!apps.some(a=>a.n==="도면메이커")){let last=-1;apps.forEach((a,k)=>{if(a.c==="급식관리앱")last=k});
+  const x={n:"도면메이커",c:"급식관리앱",e:"📐",items:[{u:"https://blueprint.dikin.workers.dev/",name:""}]};
+  if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ localStorage.setItem(KEY+"-m74","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m75")){
+ const x=apps.find(a=>a.n==="오늘의 발표자 뽑기");
+ if(x)x.items=[{u:"https://www.canva.com/design/DAHYQ_GHYg4/fV3QZqnlNnDH0cv8lf9bBA/view?utm_content=DAHYQ_GHYg4&utm_campaign=designshare&utm_medium=link&utm_source=viewer",name:""}];
+ localStorage.setItem(KEY+"-m75","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m76")){
+ const O="오늘의 발표자 뽑기",N="발표자랜덤뽑기";
+ const g=apps.find(a=>a.n===O);
+ if(g){g.n=N;try{const f=favs();if(f.includes(O))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x===O?N:x)))}catch(e){}}
+ localStorage.setItem(KEY+"-m76","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m77")){
+ const x=apps.find(a=>a.n==="음식물의 소화");
+ if(x){x.items=x.items||[];
+  x.items.forEach(i=>{if(i.u==="files/digestion.pdf"&&!i.name)i.name="음식물의 소화 PDF"});
+  if(!x.items.some(i=>i.u==="https://digest.dikin.workers.dev/"))x.items.push({u:"https://digest.dikin.workers.dev/",name:"내 몸속 미로 여행 (퀴즈)"})}
+ localStorage.setItem(KEY+"-m77","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m78")){
+ const G="🏷️ 영양표시·식품첨가물";
+ if(!apps.some(a=>a.n==="꼬마 탐정대")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"꼬마 탐정대",c:"수업앱",g:G,e:"🕵️",items:[{u:"https://label-reading.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m78","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m79")){
+ const x=apps.find(a=>a.n==="발표자랜덤뽑기"||a.n==="랜덤발표자뽑기");
+ if(x)x.items=[{u:"https://dikin3036.my.canva.site/dahyucth1vw",name:""}];
+ localStorage.setItem(KEY+"-m79","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m80")){
+ const O="급식예절(투닝)",N="급식실 탐험 여권";
+ const x=apps.find(a=>a.n===O)||apps.find(a=>a.n===N);
+ if(x){x.n=N;x.e="🛂";x.items=[{u:"https://ettiquete.dikin.workers.dev/",name:""}];
+  try{const f=favs();if(f.includes(O))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(v=>v===O?N:v)))}catch(e){}}
+ localStorage.setItem(KEY+"-m80","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m81")){
+ if(!apps.some(a=>a.n==="Gamma")){const yi=apps.findIndex(a=>a.n==="유튜브"&&a.c==="참고사이트");
+  const g={n:"Gamma",c:"참고사이트",e:"✨",items:[{u:"https://gamma.app/",name:""}]};
+  if(yi>=0)apps.splice(yi,0,g);else apps.push(g)}
+ localStorage.setItem(KEY+"-m81","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m82")){
+ const G="🌍 환경·저탄소";
+ if(!apps.some(a=>a.n==="지구 식탁 구조대")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"지구 식탁 구조대",c:"수업앱",g:G,e:"🌏",items:[{u:"https://table-keeper.dikin.workers.dev/#intro",name:""}]})}
+ localStorage.setItem(KEY+"-m82","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m83")){
+ const G="🍽️ 식사예절과 전통음식";
+ if(!apps.some(a=>a.n==="식사예절 플립북")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"식사예절 플립북",c:"수업앱",g:G,e:"📖",items:[{u:"https://heyzine.com/flip-book/0c09ae2e10.html#page/8",name:""}]})}
+ localStorage.setItem(KEY+"-m83","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m84")){
+ const add=(G,n,e,u)=>{if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n,c:"수업앱",g:G,e,items:[{u,name:""}]})};
+ add("🥕 영양소·식품구성","짝 버블","🫧","https://bubble.dikin.workers.dev/");
+ add("🥕 영양소·식품구성","영양 탐정소 - 사라진 기운 사건","🕵️","https://detective.dikin.workers.dev/");
+ add("🍽️ 식사예절과 전통음식","식탁 타임머신 타워 디펜스","🏰","https://towerdefense.dikin.workers.dev/");
+ localStorage.setItem(KEY+"-m84","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+/* 항상 확인: 예전 급식예절(투닝) 카드가 남아 있으면 급식실 탐험 여권으로 교체 */
+try{(function(){let ch=false;
+ apps.forEach(a=>{if(a.c==="수업앱"&&(/투닝/.test(a.n)||(a.items||[]).some(i=>/school-lunch-manners/.test(i.u||"")))){
+  try{const f=favs();if(f.includes(a.n))localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(v=>v===a.n?"급식실 탐험 여권":v)))}catch(e){}
+  a.n="급식실 탐험 여권";a.e="🛂";a.items=[{u:"https://ettiquete.dikin.workers.dev/",name:""}];ch=true}});
+ if(ch)localStorage.setItem(KEY,JSON.stringify(apps))})()}catch(e){}
+/* 항상 확인: 내 파일 주소가 전체 주소로 저장돼 있으면 files/… 로 바로잡고, 영양소 PPT가 빠졌으면 채움 */
+try{(function(){let ch=false;
+ apps.forEach(a=>(a.items||[]).forEach(i=>{const mm=/^https?:\/\/[^\/]+\/(files\/[^?#]+)/.exec(i.u||"");if(mm&&/\.(pptx?|docx?|xlsx?|pdf|hwpx?|zip)$/i.test(mm[1])){i.u=decodeURI(mm[1]);ch=true}}));
+ const x=apps.find(a=>a.n==="영양소의 종류와 기능"&&a.c==="수업앱");
+ if(x){x.items=x.items||[];if(!x.items.some(i=>i.u==="files/nutrient-workshop.pptx")){x.items.push({u:"files/nutrient-workshop.pptx",name:"영양소 공방 PPT"});ch=true}}
+ if(ch)localStorage.setItem(KEY,JSON.stringify(apps))})()}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m85")){
+ const after=(c,prev,card)=>{if(apps.some(a=>a.n===card.n))return;let at=apps.findIndex(a=>a.n===prev&&a.c===c);if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c===c)at=k})}apps.splice(at+1,0,Object.assign({c},card))};
+ after("급식관리앱","도면메이커",{n:"식생활교육관 자리 배치도",e:"🪑",items:[{u:"https://seat.dikin.workers.dev/",name:""}]});
+ after("서류/문서관리앱","영양상담일지",{n:"2026좋은수업앱",e:"🏅",items:[{u:"https://drive.google.com/file/d/1y1Y3Oy39sWvHDCGPbCyTvpgx0nLfrXOf/view?usp=drive_link",name:""}]});
+ localStorage.setItem(KEY+"-m85","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m86")){
+ const i=apps.findIndex(a=>a.n==="랜덤 명언 & 3D 주사위"&&a.c==="허브꾸러미"),j=apps.findIndex(a=>a.n==="프롬프트저장소"&&a.c==="허브꾸러미");
+ if(i>=0&&j>=0){const t=apps[i];apps[i]=apps[j];apps[j]=t}
+ localStorage.setItem(KEY+"-m86","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m87")){
+ const G="🥕 영양소·식품구성";
+ if(!apps.some(a=>a.n==="식품구성자전거 타워 디펜스")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"식품구성자전거 타워 디펜스",c:"수업앱",g:G,e:"🏰",items:[{u:"https://towerdefense-cycle.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m87","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m88")){
+ if(!apps.some(a=>a.n==="구글스프레드시트")){let first=apps.findIndex(a=>a.c==="서류/문서관리앱");
+  const g={n:"구글스프레드시트",c:"서류/문서관리앱",e:"📊",items:[{u:"https://docs.google.com/spreadsheets/d/1E41T-RaCrQ6UE_0xjwfE1jnFyJbbcYn-0nf8wh6XM8Q/edit?usp=sharing",name:""}]};
+  if(first>=0)apps.splice(first,0,g);else apps.push(g)}
+ localStorage.setItem(KEY+"-m88","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m89")){
+ const G="🌍 환경·저탄소";
+ if(!apps.some(a=>a.n==="탄소추적기")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"탄소추적기",c:"수업앱",g:G,e:"👣",items:[{u:"https://carbon-tracker.dikin.workers.dev/#map",name:""}]})}
+ localStorage.setItem(KEY+"-m89","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m90")){
+ const x=apps.find(a=>a.n==="탄소추적기");
+ if(x)x.items=[{u:"https://carbon-tracker.dikin.workers.dev/#map",name:""}];
+ localStorage.setItem(KEY+"-m90","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m91")){
+ if(!apps.some(a=>a.n==="아이모드")){let at=apps.findIndex(a=>a.n==="패들렛"&&a.c==="참고사이트");if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")at=k})}
+  apps.splice(at+1,0,{n:"아이모드",c:"참고사이트",e:"📱",items:[{u:"https://ai.jne.kr/",name:""}]})}
+ localStorage.setItem(KEY+"-m91","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m92")){
+ if(!apps.some(a=>a.n==="이미지게시판")){let at=apps.findIndex(a=>a.n==="프롬프트저장소"&&a.c==="허브꾸러미");if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")at=k})}
+  apps.splice(at+1,0,{n:"이미지게시판",c:"허브꾸러미",e:"🖼️",items:[{u:"https://nutri-lab.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m92","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m93")){
+ const x=apps.find(a=>a.n==="세계음식"&&a.c==="수업앱");
+ if(x){x.items=(x.items||[]).filter(i=>!/world-food-card/.test(i.u||""));
+  if(!x.items.some(i=>/world-food\.dikin/.test(i.u||"")))x.items.push({u:"https://world-food.dikin.workers.dev/#home",name:"세계 음식 탐험대"})}
+ localStorage.setItem(KEY+"-m93","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m94")){
+ if(!apps.some(a=>a.n==="첨가물 탐정단")){const at=apps.findIndex(a=>a.n==="영양표시탐험보드"&&a.c==="수업앱");
+  const g=(at>=0&&apps[at].g)||"🏷️ 영양표시·식품첨가물";
+  const card={n:"첨가물 탐정단",c:"수업앱",g,e:"🕵️",items:[{u:"https://additive-arcade.dikin.workers.dev/",name:""}]};
+  if(at>=0)apps.splice(at+1,0,card);else apps.push(card)}
+ localStorage.setItem(KEY+"-m94","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m95")){
+ if(!apps.some(a=>a.n==="EVPN")){let at=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")at=k});
+  apps.splice(at+1,0,{n:"EVPN",c:"참고사이트",e:"🔐",items:[{u:"https://evpn.jne.go.kr/custom/index.html",name:""}]})}
+ localStorage.setItem(KEY+"-m95","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m96")){
+ const G="🛡️ 식품안전과 건강";
+ if(!apps.some(a=>a.n==="캔바퀴즈"||a.n==="소화과정퀴즈"||a.n==="식품안전 자료")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"캔바퀴즈",c:"수업앱",g:G,e:"❓",items:[{u:"https://canva.link/qavgkvrpbkuhofk",name:""}]})}
+ localStorage.setItem(KEY+"-m96","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m97")){
+ const x=apps.find(a=>a.n==="식품안전 자료");if(x){x.n="소화과정퀴즈";x.e="❓"}
+ localStorage.setItem(KEY+"-m97","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m98")){
+ const x=apps.find(a=>a.n==="소화과정퀴즈"||a.n==="식품안전 자료");if(x){x.n="캔바퀴즈"}
+ localStorage.setItem(KEY+"-m98","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m99")){
+ const x=apps.find(a=>a.n==="코드네임 뉴트리");
+ if(x)x.items=[{u:"https://script.google.com/macros/s/AKfycbyyzjI1w52whhs7_42M0HQwf1LBF10rnIZWG02u50gRIy5Kilo-OObreEHz9U-a7-JK/exec",name:""}];
+ localStorage.setItem(KEY+"-m99","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m100")){
+ const x=apps.find(a=>a.n==="코드네임 뉴트리");
+ if(x){x.items=x.items||[];if(x.items[0]&&!x.items[0].name)x.items[0].name="코드네임 뉴트리 앱";
+  if(!x.items.some(i=>/94qr7vczikp1c6x/.test(i.u||"")))x.items.push({u:"https://canva.link/94qr7vczikp1c6x",name:"코드네임 ppt"})}
+ localStorage.setItem(KEY+"-m100","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m101")){
+ const G="🏷️ 영양표시·식품첨가물";
+ const add=(n,e,u)=>{if(apps.some(a=>a.n===n))return;let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n,c:"수업앱",g:G,e,items:[{u,name:""}]})};
+ add("영양성분표탐정","🔎","https://composition.dikin.workers.dev/");
+ add("건강 음식 배틀","⚔️","https://healthyfood-battle.dikin.workers.dev/");
+ localStorage.setItem(KEY+"-m101","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m102")){
+ const x=apps.find(a=>a.n==="식품구성자전거"&&a.c==="수업앱");
+ if(x){x.items=x.items||[];if(!x.items.some(i=>/cycle-cycle\.dikin/.test(i.u||"")))x.items.push({u:"https://cycle-cycle.dikin.workers.dev/",name:"식품구성자전거 마스터"})}
+ localStorage.setItem(KEY+"-m102","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m103")){
+ const G="🏷️ 영양표시·식품첨가물";
+ if(!apps.some(a=>a.n==="당류와 나트륨")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});apps.splice(last+1,0,{n:"당류와 나트륨",c:"수업앱",g:G,e:"🧂",items:[{u:"https://sugar-mineral.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY+"-m103","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m104")){
+ if(!apps.some(a=>a.n==="그리스트랩 시뮬레이션")){const at=apps.findIndex(a=>a.n==="업무일지"&&a.c==="급식관리앱");
+  const g={n:"그리스트랩 시뮬레이션",c:"급식관리앱",e:"🧪",items:[{u:"https://greasetrap-simulation.dikin.workers.dev/",name:""}]};
+  if(at>=0)apps.splice(at,0,g);else{let l=-1;apps.forEach((a,k)=>{if(a.c==="급식관리앱")l=k});apps.splice(l+1,0,g)}}
+ const wi=apps.findIndex(a=>a.n==="업무일지"&&a.c==="급식관리앱");
+ if(wi>=0){const w=apps.splice(wi,1)[0];w.c="서류/문서관리앱";let l=-1;apps.forEach((a,k)=>{if(a.c==="서류/문서관리앱")l=k});apps.splice(l+1,0,w)}
+ localStorage.setItem(KEY+"-m104","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m105")){
+ const G="🥦 채소";
+ if(!apps.some(a=>a.n==="친환경/논지엠오")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"친환경/논지엠오",c:"수업앱",g:G,e:"🌱",items:[{u:"https://friendly-enviroment.dikin.workers.dev/#home",name:"친환경 농부 탐험대"},{u:"https://script.google.com/macros/s/AKfycbwja00-iH1aEyBEdtDdQtFMys9AO8Ie8Ps0WJqE62X3fKJJEwhuIqh0oWe396qX8mcR/exec",name:"친환경,논지엠오"}]})}
+ localStorage.setItem(KEY+"-m105","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m106")){
+ const G="📚 영양식생활 e-교과서";
+ const books=[["4학년 식중독 예방과 식품안전","ebook-4-foodsafety"],["5학년 저탄소 녹색 식생활","ebook-5-lowcarbon"],["6학년 식품첨가물","ebook-6-additives"],["6학년 당류와 나트륨 저감화","ebook-6-sugar-sodium"]];
+ let at=apps.findIndex(a=>a.c==="수업앱"&&a.g==="🧰 수업 도구");if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c==="수업앱")at=k});at+=1}
+ const add=[];books.forEach(([n,f])=>{if(!apps.some(a=>a.n===n))add.push({n,c:"수업앱",g:G,e:"📘",img:"files/"+f+".jpg",items:[{u:"files/"+f+".pdf",name:n+" (PDF)"}]})});
+ apps.splice(at,0,...add);
+ localStorage.setItem(KEY+"-m106","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m107")){
+ const G="📚 영양식생활 e-교과서";
+ if(!apps.some(a=>a.n==="교수학습지도안 양식")){let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last>=0)apps.splice(last+1,0,{n:"교수학습지도안 양식",c:"수업앱",g:G,e:"📘",img:"files/ebook-lesson-plan.jpg",items:[{u:"apps/lesson-plan.html",name:"교수학습지도안 양식"}]})}
+ localStorage.setItem(KEY+"-m107","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m108")){
+ const x=apps.find(a=>a.n==="교수학습지도안 양식");
+ if(x){x.img="files/ebook-lesson-plan.jpg";x.items=[{u:"apps/lesson-plan.html",name:"교수학습지도안 양식"}]}
+ localStorage.setItem(KEY+"-m108","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m109")){
+ const G="📚 영양식생활 e-교과서";
+ if(!apps.some(a=>a.n==="4학년 액상과당과 카페인")){
+  let at=apps.findIndex(a=>a.n==="4학년 식중독 예방과 식품안전");
+  if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)at=k})}
+  if(at>=0)apps.splice(at+1,0,{n:"4학년 액상과당과 카페인",c:"수업앱",g:G,e:"📘",img:"files/ebook-4-fructose-caffeine.jpg",items:[{u:"files/ebook-4-fructose-caffeine.pdf",name:"4학년 액상과당과 카페인 (PDF)"}]})}
+ localStorage.setItem(KEY+"-m109","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m110")){
+ const G="📚 영양식생활 e-교과서";
+ if(!apps.some(a=>a.n==="5학년 제로간식의 비밀")){
+  let at=apps.findIndex(a=>a.n==="5학년 저탄소 녹색 식생활");
+  if(at<0){at=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)at=k})}
+  if(at>=0)apps.splice(at+1,0,{n:"5학년 제로간식의 비밀",c:"수업앱",g:G,e:"📘",img:"files/ebook-5-zero-snack.jpg",items:[{u:"files/ebook-5-zero-snack.pdf",name:"5학년 제로간식의 비밀 (PDF)"}]})}
+ localStorage.setItem(KEY+"-m110","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m111")){
+ const x=apps.find(a=>a.n==="교수학습지도안 양식");
+ if(x)x.items=[{u:"apps/lesson-plan-zero.html",name:"교수학습지도안 양식"}];
+ localStorage.setItem(KEY+"-m111","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m112")){
+ const x=apps.find(a=>a.n==="교수학습지도안 양식");
+ if(x)x.items=[{u:"apps/lesson-plan-zero2.html",name:"교수학습지도안 양식"}];
+ localStorage.setItem(KEY+"-m112","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m113")){
+ [["GitHub","🐙","https://github.com/"],["Google Antigravity","🚀","https://antigravity.google/"],["Flow","🎬","https://labs.google/fx/tools/flow"],["Gemini 노트북","📓","https://notebooklm.google.com/"],["Cloudflare","☁️","https://dash.cloudflare.com/"],["Vrew","🎞️","https://vrew.ai/"],["Firebase Console","🔥","https://console.firebase.google.com/"],["네트리파이","🌐","https://app.netlify.com/"],["Google AI Studio","🤖","https://aistudio.google.com/"]].forEach(([n,e,u])=>{
+  if(apps.some(a=>a.c==="참고사이트"&&a.n===n))return;
+  const x={n,c:"참고사이트",e,items:[{u,name:""}]};
+  const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
+  if(ev>=0)apps.splice(ev,0,x);else apps.push(x)});
+ localStorage.setItem(KEY+"-m113","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m114")){
+ const L=[["GitHub","https://github.com/"],["Google Antigravity","https://antigravity.google/"],["Flow","https://labs.google/fx/tools/flow"],["Gemini 노트북","https://notebooklm.google.com/"],["Cloudflare","https://dash.cloudflare.com/"],["Vrew","https://vrew.ai/"],["Firebase Console","https://console.firebase.google.com/"],["네트리파이","https://app.netlify.com/"],["Google AI Studio","https://aistudio.google.com/"]];
+ for(let k=apps.length-1;k>=0;k--){if(apps[k].c==="참고사이트"&&L.some(l=>l[0]===apps[k].n))apps.splice(k,1)}
+ if(!apps.some(a=>a.c==="참고사이트"&&a.n==="AI도구")){
+  const x={n:"AI도구",c:"참고사이트",e:"🤖",items:L.map(l=>({u:l[1],name:l[0]}))};
+  const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
+  if(ev>=0)apps.splice(ev,0,x);else apps.push(x)}
+ localStorage.setItem(KEY+"-m114","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m115")){
+ apps.forEach(a=>{if(a.c==="참고사이트"&&(a.n==="AI도구"||a.n==="EVPN"))a.lock=true});
+ localStorage.setItem(KEY+"-m115","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m116")){
+ if(!apps.some(a=>a.n==="지식샘터")){
+  const x={n:"지식샘터",c:"참고사이트",e:"💧",lock:true,items:[{u:"https://educator.edunet.net/",name:""}]};
+  const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
+  if(ev>=0)apps.splice(ev,0,x);else apps.push(x)}
+ localStorage.setItem(KEY+"-m116","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m117")){
+ [["투닝","🎨","https://tooning.io/"],["북크레이터","📖","https://bookcreator.com/"]].forEach(([n,e,u])=>{
+  if(apps.some(a=>a.c==="참고사이트"&&a.n===n))return;
+  const x={n,c:"참고사이트",e,items:[{u,name:""}]};
+  const g=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="Gamma");
+  if(g>=0)apps.splice(g,0,x);else apps.push(x)});
+ localStorage.setItem(KEY+"-m117","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m118")){
+ const x=apps.find(a=>a.c==="참고사이트"&&a.n==="AI도구");
+ if(x){x.items=x.items||[];
+  [["Supabase","https://supabase.com/"],["Snipaste","https://www.snipaste.com/"],["구글 워크스페이스","https://workspace.google.com/experiments/u/1/?pageId=none&hl=en"]].forEach(([name,u])=>{if(!x.items.some(i=>i.name===name))x.items.push({u,name})})}
+ localStorage.setItem(KEY+"-m118","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m119")){
+ if(!apps.some(a=>a.n==="조리원휴가일")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="급식관리앱")last=k});
+  const x={n:"조리원휴가일",c:"급식관리앱",e:"🏖️",items:[{u:"https://broad-darkness-40b6.dikin.workers.dev/",name:""}]};
+  if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ localStorage.setItem(KEY+"-m119","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m120")){
+ const x=apps.find(a=>a.n==="조리원휴가일");
+ if(x)x.items=[{u:"https://worker-days.dikin.workers.dev/",name:""}];
+ localStorage.setItem(KEY+"-m120","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m121")){
+ const x=apps.find(a=>a.c==="참고사이트"&&a.n==="AI도구");
+ if(x){x.items=x.items||[];if(!x.items.some(i=>i.name==="노션"))x.items.push({u:"https://www.notion.so/",name:"노션"})}
+ localStorage.setItem(KEY+"-m121","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m122")){
+ const U="https://script.google.com/macros/s/AKfycbzu2Pv3aA_Y-0FNFM-rFq9qHmVVcg04T-kgxnhIW4seuLGij-Sp4e_CoAJ9NFZC1Kin/exec";
+ if(!apps.some(a=>(a.items||[]).some(i=>i.u===U))){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="급식관리앱")last=k});
+  const x={n:"새 앱",c:"급식관리앱",e:"📋",items:[{u:U,name:""}]};
+  if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ localStorage.setItem(KEY+"-m122","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m123")){
+ const x=apps.find(a=>a.c==="급식관리앱"&&a.n==="새 앱");
+ if(x)x.n="부적합식재료이력관리";
+ localStorage.setItem(KEY+"-m123","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m124")){
+ const x=apps.find(a=>a.n==="건강 음식 배틀");
+ if(x)x.items=[{u:"https://snack-battle2026.netlify.app/",name:""}];
+ localStorage.setItem(KEY+"-m124","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m125")){
+ const x=apps.find(a=>a.n==="냠냠! 채소 월드컵");
+ if(x)x.items=[{u:"https://worldcup-vegetable.netlify.app/",name:""}];
+ localStorage.setItem(KEY+"-m125","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m126")){
+ if(!apps.some(a=>a.n==="잼스 저장소")){
+  let at=apps.findIndex(a=>a.n==="이미지게시판"&&a.c==="허브꾸러미");
+  if(at<0){apps.forEach((a,k)=>{if(a.c==="허브꾸러미")at=k})}
+  const x={n:"잼스 저장소",c:"허브꾸러미",e:"💎",items:[{u:"https://gems-storage.netlify.app/",name:""}]};
+  if(at>=0)apps.splice(at+1,0,x);else apps.push(x)}
+ if(!apps.some(a=>a.n==="분리수거게임")){
+  const G="🍽️ 식사예절과 전통음식";let last=-1;
+  apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"분리수거게임",c:"수업앱",g:G,e:"♻️",items:[{u:"https://recycle-mediapipe.netlify.app/",name:""}]})}
+ localStorage.setItem(KEY+"-m126","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m127")){
+ const x=apps.find(a=>a.n==="구름톡");
+ if(x&&!apps.some(a=>a.n==="부캉이톡")){x.n="부캉이톡";x.e="💬";x.items=[{u:"https://sites.google.com/view/bukangi2026/full-page-embed",name:""}]}
+ localStorage.setItem(KEY+"-m127","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m128")){
+ const x=apps.find(a=>a.n==="부캉이톡");
+ if(x)x.items=[{u:"https://bukang2026.netlify.app/",name:""}];
+ localStorage.setItem(KEY+"-m128","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m129")){
+ if(!apps.some(a=>a.n==="연수이수증 수합")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});
+  const x={n:"연수이수증 수합",c:"허브꾸러미",e:"🎓",items:[{u:"https://script.google.com/macros/s/AKfycbxZZZt00eCJL058e1sCRv6MLS_otw_ERwRtWW0-r73sRY3pFZGc8dVrh6pQ8mgHyHPC/exec",name:""}]};
+  if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+ localStorage.setItem(KEY+"-m129","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m130")){
+ const x=apps.find(a=>a.n==="첨가물 탐정단");
+ if(x)x.items=[{u:"https://additive-rank.dikin.workers.dev/board?c=%EB%AA%A8%EB%91%90",name:""}];
+ localStorage.setItem(KEY+"-m130","1");localStorage.setItem(KEY,JSON.stringify(apps))}}catch(e){}
+/* 푸드 디텍티브 3D: 기존 방문자의 저장된 목록에도 한 번 추가 */
+try{if(!localStorage.getItem(KEY+"-m131")){
+ const G="🏷️ 영양표시·식품첨가물";
+ if(!apps.some(a=>(a.items||[]).some(i=>i.u==="https://food-detective-3d.dikin.workers.dev/")||a.n==="푸드 디텍티브 3D")){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"푸드 디텍티브 3D",c:"수업앱",g:G,e:"🕵️",items:[{u:"https://food-detective-3d.dikin.workers.dev/",name:""}]})}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m131","1")}}catch(e){}
+/* 미니악기 (허브꾸러미) */
+try{if(!localStorage.getItem(KEY+"-m132")){
+ const U="https://dikin3036.my.canva.site/music";
+ let x=apps.find(a=>a.n==="미니악기"||(a.items||[]).some(i=>i.u===U));
+ if(x){x.c="허브꾸러미";delete x.g}
+ else{let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});
+  const y={n:"미니악기",c:"허브꾸러미",e:"🎹",items:[{u:U,name:""}]};
+  if(last<0)apps.push(y);else apps.splice(last+1,0,y)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m132","1")}}catch(e){}
+/* 키쑥쑥 몸튼튼 링크 교체 */
+try{if(!localStorage.getItem(KEY+"-m133")){
+ apps.forEach(a=>{if(a.n==="키쑥쑥 몸튼튼"){a.items=[{u:"https://dikin3036.my.canva.site/consultant",name:""}];delete a.u}});
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m133","1")}}catch(e){}
+/* 공중그림판: 미니악기 옆 (허브꾸러미) */
+try{if(!localStorage.getItem(KEY+"-m134")){
+ const U="https://air-painting.dikin.workers.dev/";
+ if(!apps.some(a=>a.n==="공중그림판"||(a.items||[]).some(i=>i.u===U))){
+  const y={n:"공중그림판",c:"허브꾸러미",e:"🎨",items:[{u:U,name:""}]};
+  let k=apps.findIndex(a=>a.n==="미니악기");
+  if(k<0){apps.forEach((a,j)=>{if(a.c==="허브꾸러미")k=j})}
+  if(k<0)apps.push(y);else apps.splice(k+1,0,y)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m134","1")}}catch(e){}
+/* 공중그림판 링크 교체 */
+try{if(!localStorage.getItem(KEY+"-m135")){
+ apps.forEach(a=>{if(a.n==="공중그림판"){a.items=[{u:"https://air-painting.dikin.workers.dev/",name:""}]}});
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m135","1")}}catch(e){}
+/* 공중채소먹기(입 벌려 받아먹기): 수업앱 > 채소. 잘못 넣은 공중그림판 카드는 정리 */
+try{if(!localStorage.getItem(KEY+"-m136")){
+ const U="https://air-eating.dikin.workers.dev/",G="🥦 채소";
+ apps=apps.filter(a=>a.n!=="공중그림판");
+ if(!apps.some(a=>a.n==="공중채소먹기"||(a.items||[]).some(i=>i.u===U))){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"공중채소먹기",c:"수업앱",g:G,e:"🥦",items:[{u:U,name:""}]})}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m136","1")}}catch(e){}
+/* 공중그림판 다시 추가: 허브꾸러미 > 미니악기 옆 */
+try{if(!localStorage.getItem(KEY+"-m137")){
+ const U="https://air-painting.dikin.workers.dev/";
+ if(!apps.some(a=>a.n==="공중그림판"||(a.items||[]).some(i=>i.u===U))){
+  const y={n:"공중그림판",c:"허브꾸러미",e:"🎨",items:[{u:U,name:""}]};
+  let k=apps.findIndex(a=>a.n==="미니악기");
+  if(k<0){apps.forEach((a,j)=>{if(a.c==="허브꾸러미")k=j})}
+  if(k<0)apps.push(y);else apps.splice(k+1,0,y)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m137","1")}}catch(e){}
+/* 마인드 레시피 삭제 (API 연결 안 됨) */
+try{if(!localStorage.getItem(KEY+"-m138")){
+ apps=apps.filter(a=>a.n!=="마인드 레시피");
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m138","1")}}catch(e){}
+/* 부캉이톡 삭제 */
+try{if(!localStorage.getItem(KEY+"-m139")){
+ apps=apps.filter(a=>a.n!=="부캉이톡");
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m139","1")}}catch(e){}
+/* 실시간톡 (허브꾸러미) */
+try{if(!localStorage.getItem(KEY+"-m140")){
+ const U="https://script.google.com/macros/s/AKfycbxMeKK17K9EDSDnlezvDb4zy5nRhCysxv5B46Y9o88yVQwTeQ4bGDdMe5UAH-LCP1YycA/exec";
+ if(!apps.some(a=>a.n==="실시간톡"||(a.items||[]).some(i=>i.u===U))){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});
+  const y={n:"실시간톡",c:"허브꾸러미",e:"💬",items:[{u:U,name:""}]};
+  if(last<0)apps.push(y);else apps.splice(last+1,0,y)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m140","1")}}catch(e){}
+/* 실시간톡 → 실시간피드백 (수업앱 > 영양표시·식품첨가물, 푸드 디텍티브 3D 옆) */
+try{if(!localStorage.getItem(KEY+"-m141")){
+ const U="https://script.google.com/macros/s/AKfycbxMeKK17K9EDSDnlezvDb4zy5nRhCysxv5B46Y9o88yVQwTeQ4bGDdMe5UAH-LCP1YycA/exec",G="🏷️ 영양표시·식품첨가물";
+ let x=apps.find(a=>a.n==="실시간톡"||a.n==="실시간피드백"||(a.items||[]).some(i=>i.u===U));
+ if(x){apps.splice(apps.indexOf(x),1)}else x={e:"💬",items:[{u:U,name:""}]};
+ x.n="실시간피드백";x.c="수업앱";x.g=G;
+ let k=apps.findIndex(a=>a.n==="푸드 디텍티브 3D");
+ if(k<0){apps.forEach((a,j)=>{if(a.c==="수업앱"&&a.g===G)k=j})}
+ if(k<0)apps.push(x);else apps.splice(k+1,0,x)
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m141","1")}}catch(e){}
+/* 영양교사도우미 (허브꾸러미 맨 앞) */
+try{if(!localStorage.getItem(KEY+"-m142")){
+ const U="https://nutritionteacher-helper.dikin.workers.dev/";
+ if(!apps.some(a=>a.n==="영양교사도우미"||(a.items||[]).some(i=>i.u===U))){
+  let first=-1;apps.forEach((a,k)=>{if(first<0&&a.c==="허브꾸러미")first=k});
+  const y={n:"영양교사도우미",c:"허브꾸러미",e:"🧑‍🏫",items:[{u:U,name:""}]};
+  if(first<0)apps.push(y);else apps.splice(first,0,y)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m142","1")}}catch(e){}
+/* 모션배틀 (수업앱 > 영양소·식품구성 끝) */
+try{if(!localStorage.getItem(KEY+"-m143")){
+ const G="🥕 영양소·식품구성",U="https://jolly-mud-c1c4.dikin.workers.dev/";
+ if(!apps.some(a=>a.n==="모션배틀"||(a.items||[]).some(i=>i.u===U))){
+  let last=-1;apps.forEach((a,k)=>{if(a.c==="수업앱"&&a.g===G)last=k});
+  if(last<0)apps.forEach((a,k)=>{if(a.c==="수업앱")last=k});
+  apps.splice(last+1,0,{n:"모션배틀",c:"수업앱",g:G,e:"🥊",items:[{u:U,name:""}]})}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m143","1")}}catch(e){}
+/* 항상 확인: 저장된 정보에 빠진 필수 링크를 채움 (한 번만 실행되는 표시와 무관) */
+try{(function(){let ch=false;
+ [["음식물의 소화","https://digest.dikin.workers.dev/","내 몸속 미로 여행 (퀴즈)"]].forEach(([n,u,t])=>{
+  const x=apps.find(a=>a.n===n);if(x){x.items=x.items||[];if(!x.items.some(i=>i.u===u)){x.items.push({u,name:t});ch=true}}});
+ if(ch)localStorage.setItem(KEY,JSON.stringify(apps))})()}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(apps))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function safe(u){return /^(https?:\/\/|files\/|apps\/)/i.test(u)?u:""}
+const FILE_BASE=(/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname))?"":"https://hubhub-89d.pages.dev/";
+const isApp=u=>/^apps\//i.test(u||"");
+const isStatic=u=>/^files\//i.test(u||"");
+const kind=it=>it.fid||isStatic(it.u)?"file":"link";
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u||""}}
+function iname(it){if(it.name)return it.name;if(it.fid)return it.fname||"파일";if(isStatic(it.u)){try{return decodeURIComponent(it.u.split("/").pop())}catch(e){return it.u}}return host(it.u)}
+let FAV=new Set();
+function favs(){try{const f=JSON.parse(localStorage.getItem(KEY+"-fav"));return Array.isArray(f)?f:[]}catch(e){return[]}}
+function toggleFav(i){const n=apps[i]&&apps[i].n;if(!n)return;let f=favs();f=f.includes(n)?f.filter(x=>x!==n):f.concat(n);try{localStorage.setItem(KEY+"-fav",JSON.stringify(f))}catch(e){toast("즐겨찾기를 저장하지 못했어요")}render()}
+function bookHTML(a,i){
+ const ct=CATS[a.c],fv=FAV.has(a.n);
+ return `<a class="bk" style="--ac:${ct?ct.ac:"#c9553a"}" draggable="true" data-i="${i}" href="#" onclick="event.preventDefault();openApp(${i})" title="누르면 PDF가 다운로드돼요">
+   <button class="star${fv?" on":""}" title="${fv?"즐겨찾기 해제":"즐겨찾기에 추가"}" onclick="event.preventDefault();event.stopPropagation();toggleFav(${i})">${fv?"★":"☆"}</button>
+   <div class="cv"><img src="${esc(FILE_BASE+a.img)}" alt="${esc(a.n)}" loading="lazy"></div>
+   <b>${esc(a.n)}</b><span class="meta">${/^files\/ebook-/i.test(((a.items||[])[0]||{}).u||"")?"⬇ PDF 다운로드":"✏️ 열어서 쓰기 · 인쇄"}</span>
+   <div class="tools"><button title="수정" onclick="event.preventDefault();event.stopPropagation();openDlg(${i})">✏️</button><button title="삭제" onclick="event.preventDefault();event.stopPropagation();del(${i})">🗑</button></div></a>`}
+function cardHTML(a,i){
+ if(a.img)return bookHTML(a,i);
+ const it=a.items||[],nl=it.filter(x=>kind(x)==="link").length,nf=it.length-nl;
+ const one=it.length===1&&kind(it[0])==="link"&&!isApp(it[0].u)?safe(it[0].u):"";
+ const meta=it.length?[nl?"🔗 링크 "+nl:"",nf?"📎 파일 "+nf:""].filter(Boolean).join(" · "):"주소 없음";
+ const ct=CATS[a.c],fv=FAV.has(a.n);
+ return `<a class="card" style="--ac:${ct?ct.ac:"#c9553a"}" draggable="true" data-i="${i}" ${one?`href="${esc(one)}" target="_blank" rel="noopener"`:`href="#" onclick="event.preventDefault();openApp(${i})"`}>
+   <button class="star${fv?" on":""}" title="${fv?"즐겨찾기 해제":"즐겨찾기에 추가"}" onclick="event.preventDefault();event.stopPropagation();toggleFav(${i})">${fv?"★":"☆"}</button>
+   <div class="emo">${esc(a.e||(ct?ct.e:"📌"))}</div>
+   <div class="tx"><b>${esc(a.n)}</b><span class="meta">${esc(meta)}</span></div>
+   <div class="tools"><button title="수정" onclick="event.preventDefault();event.stopPropagation();openDlg(${i})">✏️</button><button title="삭제" onclick="event.preventDefault();event.stopPropagation();del(${i})">🗑</button></div></a>`}
+function gridsHTML(list){
+ if(!list.some(x=>x.a.g))return `<div class="grid">`+list.map(({a,i})=>cardHTML(a,i)).join("")+`</div>`;
+ const order=[],map={};
+ list.forEach(x=>{const g=x.a.g||"📁 기타";if(!map[g]){map[g]=[];order.push(g)}map[g].push(x)});
+ const ord=order.filter(g=>g!=="📁 기타").concat(order.includes("📁 기타")?["📁 기타"]:[]);
+ return ord.map(g=>`<div class="gh"><span>${esc(g)}</span><em>${map[g].length}</em></div><div class="grid${map[g].every(x=>x.a.img)?" shelf":""}">`+map[g].map(({a,i})=>cardHTML(a,i)).join("")+`</div>`).join("")}
+const NOTE=`<div class="usenote">⚠️ 유료 API·Firebase를 사용 중입니다.<br><b>배포 · 게시 · 공유 금지!</b></div>`;
+function render(){
+ const q=$("q").value.trim().toLowerCase(),m=$("main"),keys=Object.keys(CATS);
+ FAV=new Set(favs());
+ document.querySelectorAll(".tab").forEach(b=>{const c=b.dataset.c,n=c==="즐겨찾기"?apps.filter(a=>vis(a)&&FAV.has(a.n)).length:c==="전체"?apps.filter(vis).length:apps.filter(a=>vis(a)&&a.c===c).length;const sm=b.querySelector("[data-n]");if(sm)sm.textContent=n});
+ let h=`<div class="note mgronly">🔓 관리 모드예요 · 카드를 끌어서 순서·분류를 바꾸고, 마우스를 올려 ✏️ 수정 / 🗑 삭제를 할 수 있어요</div>`,any=false;
+ if(cat==="즐겨찾기"){
+  const list=apps.map((a,i)=>({a,i})).filter(x=>vis(x.a)&&FAV.has(x.a.n)&&x.a.n.toLowerCase().includes(q));
+  h+=`<section data-cat="즐겨찾기" style="--ac:#e8a317"><div class="eyebrow">FAVORITES</div><div class="shr"><h2>⭐ 즐겨찾기</h2><span class="cnt">${list.length}개</span></div>`+(list.length?`<div class="grid">`+list.map(({a,i})=>cardHTML(a,i)).join("")+`</div>`:`<div class="empty">아직 즐겨찾기한 앱이 없어요 · 카드 왼쪽 위의 ☆를 눌러 추가해 보세요</div>`)+`</section>`;
+  m.innerHTML=h+NOTE;return}
+ keys.forEach((c,ci)=>{
+  if(cat!=="전체"&&cat!==c)return;
+  const list=apps.map((a,i)=>({a,i})).filter(x=>vis(x.a)&&x.a.c===c&&x.a.n.toLowerCase().includes(q));
+  if(q&&!list.length)return;
+  any=true;
+  h+=`<section data-cat="${esc(c)}" style="--ac:${CATS[c].ac}"><div class="eyebrow">CATEGORY ${ci+1} / ${keys.length}</div><div class="shr"><h2>${esc(c)}</h2><span class="cnt">${list.length}개</span></div>`;
+  h+=list.length?gridsHTML(list):`<div class="empty">아직 등록된 앱이 없어요 🌱</div>`;
+  h+="</section>"});
+ if(!any)h+=`<div class="empty" style="margin-top:20px">검색 결과가 없어요</div>`;
+  m.innerHTML=h+NOTE}
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("yangsaem-hub-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const fop=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("f",mode);const rq=fn(t.objectStore("f"));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
+const fput=(id,b)=>fop("readwrite",o=>o.put(b,id));
+const fget=id=>fop("readonly",o=>o.get(id));
+const fdel=id=>fop("readwrite",o=>o.delete(id));
+async function openBlob(it){
+ const view=/^(text\/html|application\/pdf|image\/|text\/|video\/|audio\/)/.test(it.ftype||"")||/\.(html?|pdf|png|jpe?g|gif|webp|svg|txt)$/i.test(it.fname||"");
+ const w=view?window.open("","_blank"):null;
+ try{
+  const b=await fget(it.fid);
+  if(!b){if(w)w.close();toast("이 브라우저에는 파일이 없어요. ✏️로 다시 올려주세요 📎");return}
+  const url=URL.createObjectURL(b);
+  if(view){if(w)w.location.href=url;else location.href=url}
+  else{const l=document.createElement("a");l.href=url;l.download=it.fname||"file";document.body.appendChild(l);l.click();l.remove()}
+ }catch(e){if(w)w.close();toast("파일을 열지 못했어요")}
+}
+function openItem(it){
+ if(it.fid){openBlob(it);return}
+ if(isStatic(it.u)||isApp(it.u)){
+  if(/\.(pptx?|docx?|xlsx?|hwpx?|zip)$/i.test(it.u)||/^files\/ebook-/i.test(it.u)){const l=document.createElement("a");l.href=FILE_BASE+it.u;l.download=it.u.split("/").pop();l.rel="noopener";document.body.appendChild(l);l.click();l.remove();return}
+  window.open(FILE_BASE+it.u,"_blank");return}
+ const u=safe(it.u);if(!u){toast();return}window.open(u,"_blank","noopener")}
+function openApp(i){const a=apps[i];if(!a)return;const it=a.items||[];
+ if(!it.length){toast();return}
+ if(it.length===1){openItem(it[0]);return}
+ $("pkt").textContent=a.n;
+ $("pkl").innerHTML=it.map((x,k)=>`<button class="pk" onclick="pickItem(${i},${k})"><span style="font-size:22px">${kind(x)==="file"?"📎":"🔗"}</span><div><b>${esc(iname(x))}</b><i>${kind(x)==="file"?(x.fid?"파일 · 이 브라우저에 저장됨":"파일 · 다운로드"):esc(host(x.u))}</i></div></button>`).join("");
+ $("pk").showModal()}
+function pickItem(i,k){$("pk").close();const x=apps[i]&&apps[i].items[k];if(x)openItem(x)}
+let unlocked=false,pend=null,tt;
+function vis(a){return !a.lock||unlocked}
+function toast(m){let t=$("toast");t.textContent=m||"아직 주소가 등록되지 않은 앱이에요 🌱";t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2200)}
+const HASH="5007daee6eb542fd78184de5826c076e5e5d381b72b59ef0b8a3bf31ef3ce591";
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function ask(cb){if(unlocked){cb();return}pend=cb;$("pwi").value="";$("pwe").textContent="";$("pw").showModal();$("pwi").focus()}
+async function tryPw(){let ok=false;try{ok=(await sha($("pwi").value.trim()))===HASH}catch(e){}
+ if(ok){unlocked=true;document.body.classList.add("mgr");$("pw").close();const f=pend;pend=null;render();if(f)f()}else{$("pwe").textContent="인증코드가 맞지 않아요 🙈";$("pwi").select()}}
+$("pwo").onclick=tryPw;$("pwc").onclick=()=>{pend=null;$("pw").close()};
+$("pwi").onkeydown=e=>{if(e.key==="Enter")tryPw()};
+let draft=[];
+function drawItems(){$("its").innerHTML=draft.map((x,k)=>{const f=x.file||x.fid;
+ return `<div class="it"><span>${f?"📎":"🔗"}</span><input class="in" data-k="${k}" data-f="n" placeholder="이름(선택)" value="${esc(x.name||"")}">${f?`<span class="fnm">${esc(x.file?x.file.name:(x.fname||"파일"))}</span>`:`<input class="iu" data-k="${k}" data-f="u" placeholder="https://..." value="${esc(x.u||"")}">`}<button type="button" class="btn sm" data-d="${k}">🗑</button></div>`}).join("")||`<div style="font-size:12px;color:var(--sub);margin-top:4px">아래 버튼으로 링크나 파일을 추가하세요</div>`}
+function openDlg(i){if(!unlocked){ask(()=>openDlg(i));return}
+ edit=typeof i==="number"?i:-1;const a=edit>=0?apps[edit]:{n:"",c:cat in CATS?cat:"수업앱",e:"",items:[]};
+ $("dt").textContent=edit>=0?"앱 수정":"새 앱 추가";
+ draft=(a.items||[]).map(x=>({...x}));drawItems();
+ $("fn").value=a.n;$("fg").value=a.g||"";$("gl").innerHTML=[...new Set(apps.map(x=>x.g).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");$("fc").value=a.c;$("fe").value=a.e;$("ff").value="";$("dlg").showModal()}
+let cfmI=-1;
+function del(i){if(!unlocked){ask(()=>del(i));return}if(!apps[i])return;cfmI=i;$("cfmt").textContent="'"+apps[i].n+"' 앱을 삭제할까요?";$("cfm").showModal()}
+$("cfmok").onclick=()=>{const i=cfmI;$("cfm").close();if(!apps[i])return;(apps[i].items||[]).forEach(x=>{if(x.fid)fdel(x.fid).catch(()=>{})});apps.splice(i,1);cfmI=-1;save();render();toast("삭제했어요 🗑")};
+$("cfmno").onclick=()=>{cfmI=-1;$("cfm").close()};
+$("add").onclick=()=>openDlg();
+const dark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+const paintTheme=()=>{$("theme").textContent=dark()?"☀️":"🌙";$("theme").title=dark()?"밝은 화면으로":"어두운 화면으로"};
+$("theme").onclick=()=>{const t=dark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("yangsaem-hub-v1-theme",t)}catch(e){}paintTheme()};
+paintTheme();
+$("info").onclick=()=>$("about").showModal();$("aboutc").onclick=()=>$("about").close();$("about").addEventListener("click",e=>{if(e.target===$("about"))$("about").close()});
+$("lock").onclick=()=>{if(unlocked){unlocked=false;document.body.classList.remove("mgr");render();toast("🔒 관리 모드를 종료했어요")}else ask(()=>toast("🔓 관리 모드가 켜졌어요"))};
+$("cx").onclick=()=>$("dlg").close();
+$("ok").onclick=async()=>{if(!unlocked)return;
+ const n=$("fn").value.trim();if(!n){$("fn").focus();return}
+ const old=edit>=0?apps[edit]:null;const items=[];
+ try{
+  for(const x of draft){
+   const nm=(x.name||"").trim();
+   if(x.file){const id="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await fput(id,x.file);items.push({fid:id,fname:x.file.name,ftype:x.ftype||"",name:nm})}
+   else if(x.fid){items.push({fid:x.fid,fname:x.fname,ftype:x.ftype||"",name:nm})}
+   else{let u=(x.u||"").trim();if(!u)continue;if(!/^(https?:\/\/|files\/|apps\/)/i.test(u))u="https://"+u;items.push({u,name:nm})}
+  }
+  if(old){const keep=new Set(items.map(x=>x.fid).filter(Boolean));for(const x of old.items||[])if(x.fid&&!keep.has(x.fid))await fdel(x.fid).catch(()=>{})}
+ }catch(e){toast("파일을 저장하지 못했어요");return}
+ const a={n,c:$("fc").value,e:$("fe").value.trim(),items};const gv=$("fg").value.trim();if(gv)a.g=gv;if(old&&old.img)a.img=old.img;if(old&&old.lock)a.lock=true;
+ if(old&&old.n!==n){const f=favs();if(f.includes(old.n))try{localStorage.setItem(KEY+"-fav",JSON.stringify(f.map(x=>x===old.n?n:x)))}catch(e){}}
+ edit>=0?apps[edit]=a:apps.push(a);save();$("dlg").close();render()};
+$("its").addEventListener("input",e=>{const t=e.target,k=+t.dataset.k;if(!draft[k])return;if(t.dataset.f==="n")draft[k].name=t.value;else if(t.dataset.f==="u")draft[k].u=t.value});
+$("its").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;draft.splice(+b.dataset.d,1);drawItems()});
+$("addl").onclick=()=>{draft.push({u:"",name:""});drawItems();const l=$("its").querySelectorAll(".iu");if(l.length)l[l.length-1].focus()};
+$("addf").onclick=()=>$("ff").click();
+$("ff").onchange=()=>{[...$("ff").files].forEach(f=>{if(f.size>30*1024*1024){toast(f.name+" 파일이 너무 커요 (30MB 이하)");return}draft.push({file:f,name:"",ftype:f.type||"",fname:f.name})});$("ff").value="";drawItems()};
+$("pkc").onclick=()=>$("pk").close();
+const setCat=c=>{cat=c;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.c===cat));render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setCat(cat===b.dataset.c?"전체":b.dataset.c));
+{const h1=document.querySelector(".top h1");h1.style.cursor="pointer";h1.title="전체 보기";h1.onclick=()=>setCat("전체")}
+let typed=false;
+$("q").addEventListener("focus",()=>$("q").removeAttribute("readonly"));
+$("q").addEventListener("keydown",()=>typed=true);
+$("q").addEventListener("paste",()=>typed=true);
+const wipe=()=>{if(!typed&&$("q").value){$("q").value="";render()}};
+[100,500,1000,2000,4000].forEach(t=>setTimeout(wipe,t));
+$("q").addEventListener("focus",wipe);
+$("q").oninput=render;
+let dragI=null;
+const clr=()=>document.querySelectorAll(".ol,.or,.over,.drag").forEach(x=>x.classList.remove("ol","or","over","drag"));
+const mainEl=$("main");
+mainEl.addEventListener("dragstart",e=>{
+ const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+ if(!unlocked){e.preventDefault();return}
+ dragI=+c.dataset.i;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(dragI));
+ setTimeout(()=>c.classList.add("drag"),0)});
+mainEl.addEventListener("dragend",()=>{dragI=null;clr()});
+mainEl.addEventListener("dragover",e=>{
+ if(dragI===null)return;e.preventDefault();e.dataTransfer.dropEffect="move";
+ document.querySelectorAll(".ol,.or,.over").forEach(x=>x.classList.remove("ol","or","over"));
+ const c=e.target.closest(".card");
+ if(c){if(+c.dataset.i===dragI)return;const r=c.getBoundingClientRect();c.classList.add(e.clientX<r.left+r.width/2?"ol":"or")}
+ else{const sec=e.target.closest("section");if(sec)sec.classList.add("over")}});
+mainEl.addEventListener("drop",e=>{
+ if(dragI===null)return;e.preventDefault();
+ const item=apps[dragI],c=e.target.closest(".card"),sec=e.target.closest("section");
+ let target=null,cat2=null,after=false;
+ if(c){const j=+c.dataset.i;if(j===dragI){clr();dragI=null;return}target=apps[j];cat2=target.c;const r=c.getBoundingClientRect();after=e.clientX>=r.left+r.width/2}
+ else if(sec){cat2=sec.dataset.cat}else{clr();dragI=null;return}
+ if(!(cat2 in CATS)){clr();dragI=null;return}
+ if(target){if(target.g)item.g=target.g;else delete item.g}else if(cat2!==item.c){delete item.g}
+ apps.splice(dragI,1);item.c=cat2;
+ if(target){const k=apps.indexOf(target);apps.splice(after?k+1:k,0,item)}
+ else{let last=-1;apps.forEach((a,k)=>{if(a.c===cat2)last=k});apps.splice(last+1,0,item)}
+ dragI=null;clr();save();render()});
+
+$("q").value="";
+addEventListener("pageshow",()=>{$("q").value="";render()});
+setTimeout(()=>{$("q").value="";render()},300);
+{const F="🍎🥦🍊🥕🍇🍓🍌🍑🌽🍋🥝🍉🍅🥑🍒🍐🥬🍍🫐🍆🥔🍈".match(/\p{Extended_Pictographic}\uFE0F?/gu);const box=$("fruits");let h="";
+for(let k=0;k<48;k++){const d=(2.2+Math.random()*2.6).toFixed(2),w=(Math.random()*4).toFixed(2);h+=`<span style="animation-duration:${d}s;animation-delay:-${w}s">${F[k%F.length]}</span>`}
+box.innerHTML=h}
+render();
+
+/* 구글 로그인 문: 어떤 구글 계정이든 로그인하면 들어올 수 있어요 (허용 목록 없음) */
+(function(){
+ const CFG={apiKey:"AIzaSyDRPkwpImKDVrnLzcWuTg-QnrvkBEUwDOQ",authDomain:"gen-lang-client-0884778266.firebaseapp.com",projectId:"gen-lang-client-0884778266",storageBucket:"gen-lang-client-0884778266.firebasestorage.app",messagingSenderId:"200198893717",appId:"1:200198893717:web:37e3a0ce5a400d1e0b2b9c"};
+ const V="10.12.2",g=document.getElementById("gate"),msg=document.getElementById("gmsg"),btn=document.getElementById("gbtn"),who=document.getElementById("who");
+ let auth=null,loading=null;
+ const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)});
+ function fail(t){msg.textContent=t;btn.style.display="flex";btn.lastChild.textContent=" 다시 시도"}
+ function init(){
+  if(loading)return loading;
+  msg.textContent="로그인 확인 중…";btn.style.display="none";
+  loading=(async()=>{
+   try{
+    await load("https://www.gstatic.com/firebasejs/"+V+"/firebase-app-compat.js");
+    await load("https://www.gstatic.com/firebasejs/"+V+"/firebase-auth-compat.js");
+    firebase.initializeApp(CFG);auth=firebase.auth();
+    auth.onAuthStateChanged(u=>{
+     if(u){g.style.display="none";document.body.classList.remove("gated");
+      if(who){who.style.display="block";who.innerHTML="로그인: "+(u.email||"").replace(/[<>&]/g,"")+' · <a href="#" id="logout">로그아웃</a>';const l=document.getElementById("logout");if(l)l.onclick=e=>{e.preventDefault();auth.signOut()}}}
+     else{g.style.display="flex";document.body.classList.add("gated");msg.textContent="";btn.style.display="flex";if(who)who.style.display="none"}
+    });
+   }catch(e){loading=null;fail("로그인 서비스를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.")}
+  })();
+  return loading;
+ }
+ btn.onclick=async()=>{
+  if(!auth){await init();return}
+  msg.textContent="";
+  const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await auth.signInWithPopup(p)}
+  catch(e){const c=e&&e.code||"";
+   if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){try{await auth.signInWithRedirect(p)}catch(x){msg.textContent="로그인에 실패했어요 ("+(x.code||"")+")"}}
+   else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")msg.textContent="로그인에 실패했어요 ("+c+")"}
+ };
+ init();
+})();
+</script>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/13 19시 M</div>
+</body>
+</html>

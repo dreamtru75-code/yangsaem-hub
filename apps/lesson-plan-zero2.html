@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교수학습과정안 및 활동지 - 제로 간식의 비밀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 폰트 어썸 (아이콘용) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #e2e8f0;
+            color: #111827;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 컨트롤 패널 스타일 (이미지 기반) */
+        .control-panel-wrapper {
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .control-panel {
+            background-color: #1f2937; /* 진한 회색/검정 바탕 */
+            padding: 8px 16px;
+            border-radius: 9999px; /* 완전 둥근 캡슐형 */
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .ctrl-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .ctrl-btn:hover { filter: brightness(1.1); }
+        .btn-edit { background-color: #2563eb; border-color: #3b82f6; } /* 파랑 */
+        .btn-save { background-color: #7c3aed; border-color: #8b5cf6; } /* 보라 */
+        .btn-restore { background-color: #ef4444; border-color: #f87171; } /* 빨강 */
+        .btn-print { background-color: #f59e0b; border-color: #fbbf24; } /* 노랑/오렌지 */
+        .btn-readonly { background-color: #374151; border-color: #4b5563; } /* 어두운 회색 */
+
+        /* A4 Paper Setup */
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 15mm 15mm;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+        }
+
+        /* 전통적인 교수학습과정안 표 스타일 */
+        .lesson-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid #000; /* 굵은 외곽선 */
+            font-size: 10pt;
+            line-height: 1.5;
+        }
+        .lesson-table th, .lesson-table td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+        .lesson-table th {
+            background-color: #f8fafc; /* 아주 연한 회색 바탕 */
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        /* 표 내부 특수 서식 */
+        .text-bullet {
+            padding-left: 12px;
+            text-indent: -12px;
+            margin-bottom: 4px;
+        }
+        .text-main-point {
+            font-weight: bold;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+
+        /* 편집 모드 스타일 */
+        .editable { outline: none; }
+        body.edit-mode .editable {
+            background-color: #fef9c3; /* 옅은 노란색 */
+            box-shadow: inset 0 0 0 1px #fde047;
+            cursor: text;
+        }
+        body.edit-mode .editable:focus {
+            background-color: #fef08a;
+            box-shadow: inset 0 0 0 2px #eab308;
+        }
+
+        /* 인쇄 스타일 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body { background-color: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .a4-container {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+            }
+            .page-break { page-break-before: always; }
+            body.edit-mode .editable { background-color: transparent !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 컨트롤 패널 (이미지 레이아웃 반영) -->
+    <div class="control-panel-wrapper no-print">
+        <div class="control-panel">
+            <button class="ctrl-btn btn-edit" onclick="toggleEditMode()">
+                <i class="fas fa-pencil-alt"></i> 편집 모드 시작
+            </button>
+            <button class="ctrl-btn btn-save" onclick="saveContent()">
+                <i class="fas fa-save"></i> 내용 임시저장
+            </button>
+            <button class="ctrl-btn btn-restore" onclick="restoreDefault()">
+                <i class="fas fa-undo"></i> 기본값 복원
+            </button>
+            <button class="ctrl-btn btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> A4 인쇄 / PDF
+            </button>
+            <button class="ctrl-btn btn-readonly" onclick="setReadOnly()">
+                읽기 전용 모드
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1페이지: 교수학습과정안 (이미지 100% 반영) -->
+    <!-- ========================================== -->
+    <div class="a4-container">
+        
+        <!-- 최상단 주제 타이틀 -->
+        <div class="border-2 border-black text-center py-2 mb-4 font-bold text-lg editable" id="doc-title">
+            ( 1차시 주제 : 제로(Zero) 간식의 비밀, 가짜 단맛을 찾아라! )
+        </div>
+
+        <!-- 기본 정보 표 -->
+        <table class="lesson-table mb-4">
+            <colgroup>
+                <col style="width: 12%;">
+                <col style="width: 38%;">
+                <col style="width: 15%;">
+                <col style="width: 35%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <th>과목</th>
+                    <td class="editable" id="c-subject">실과 (영양·식생활)</td>
+                    <th>대상 학년</th>
+                    <td class="editable text-center" id="c-grade">초등학교 5학년</td>
+                </tr>
+                <tr>
+                    <th>단원</th>
+                    <td colspan="3" class="editable" id="c-unit">건강한 식생활과 간식 (가짜 단맛을 찾아라!)</td>
+                </tr>
+                <tr>
+                    <th>성취<br>기준</th>
+                    <td colspan="3" class="editable" id="c-standard">
+                        [6실02-02] 일상생활에서 간식을 선택할 때 영양 표시를 확인하고 건강한 간식을 선택할 수 있다.
+                    </td>
+                </tr>
+                <tr>
+                    <th>학습<br>목표</th>
+                    <td colspan="3" class="editable" id="c-objective">
+                        대체당(인공감미료, 천연대체당)의 특징을 이해하고, 원재료명 라벨 확인법을 익혀 건강한 식생활을 실천할 수 있다.
+                    </td>
+                </tr>
+                <tr>
+                    <th>미디어<br>자료도구</th>
+                    <td colspan="3" class="editable" id="c-media">
+                        스마트 전자칠판(PPT 수업자료), 교과서 활동지, 제로 가공식품(콜라, 젤리 등) 실물 포장 라벨 샘플
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 본시 학습 흐름 표 -->
+        <table class="lesson-table">
+            <colgroup>
+                <col style="width: 12%;">
+                <col style="width: 63%;">
+                <col style="width: 25%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>학습과정</th>
+                    <th>교수 · 학습 활동</th>
+                    <th>학습자료 및 유의점</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 도입 -->
+                <tr>
+                    <th class="font-normal text-center">도입<br><span class="text-[9pt]">(5분)</span></th>
+                    <td class="editable align-top" id="c-intro-act">
+                        <div class="text-main-point">◎ 동기 유발: 달콤달콤 제로 간식의 비밀 열기</div>
+                        <div class="text-bullet">- 학생들이 자주 먹는 일반 콜라와 제로 콜라의 영양성분표 사진 제시하기</div>
+                        <div class="text-bullet">- 발문: "똑같이 단맛이 나는데 제로 콜라는 왜 당류가 0g일까요?"</div>
+                        <div class="text-bullet">- 칼로리가 없지만 단맛을 내는 신기한 마법 성분에 대해 생각 나누기</div>
+                        
+                        <div class="text-main-point mt-3">◎ 학습 문제 확인하기</div>
+                        <div class="text-blue-700 font-bold ml-2">▶ 가짜 단맛(대체당)의 종류를 알아보고, 간식을 건강하게 먹는 방법을 실천해 보자.</div>
+                    </td>
+                    <td class="editable align-top text-sm" id="c-intro-note">
+                        <div class="text-bullet">▪ 자료: 두 음료의 성분표 비교 사진(PPT)</div>
+                        <br>
+                        <div class="text-bullet">▪ 유의점: 평소 제로 음료나 과자를 먹어본 경험을 자유롭게 이야기하며 흥미를 형성하도록 격려한다.</div>
+                    </td>
+                </tr>
+
+                <!-- 학습활동 (전개) -->
+                <tr>
+                    <th class="font-normal text-center">학습활동<br><span class="text-[9pt]">(25분)</span></th>
+                    <td class="editable align-top" id="c-main-act">
+                        <div class="font-bold">[활동 1] 가짜 단맛, 대체당의 두 얼굴 탐구</div>
+                        <div class="text-bullet">- 대체당의 개념: 설탕 대신 단맛을 내지만 칼로리가 없거나 적은 물질</div>
+                        <div class="text-bullet">- <b>대체당의 두 얼굴:</b> 충치를 예방하고 칼로리를 줄여주지만, 뇌를 속여 더 단것을 찾게 함(단맛 중독)</div>
+                        <div class="text-bullet mt-2">- 대표 대체당 2가지 그룹의 특징 정리:</div>
+                        <div class="text-bullet ml-2">· 공장 파(인공감미료): 수크랄로스, 아스파탐 (설탕보다 200~600배 강력한 단맛)</div>
+                        <div class="text-bullet ml-2">· 자연 파(천연대체당): 스테비아, 알룰로스, 자일리톨 (장 소화불량 / 과다 섭취 시 설사 주의)</div>
+                        
+                        <div class="font-bold mt-4">[활동 2] 실천하기: 원재료명 라벨 탐정단</div>
+                        <div class="text-bullet">- 모둠별로 제공된 간식 빈 포장지 확인하기</div>
+                        <div class="text-bullet">- [제로 젤리, 무설탕 껌] 라벨 분석: 돋보기를 보듯 <b>'원재료명'</b>에서 배운 감미료 이름 찾기</div>
+                        <div class="text-bullet">- 우리 모둠 간식에는 공장 파가 많은지, 자연 파가 많은지 활동지에 분류하고 통계 내기</div>
+                    </td>
+                    <td class="editable align-top text-sm" id="c-main-note">
+                        <div class="text-bullet">▪ 자료: 교과 활동지, 제로 가공식품 실물 포장지 라벨, 형광펜</div>
+                        <br>
+                        <div class="text-bullet">▪ 유의점: 화학 용어를 암기하기보다는, 자연에서 왔는지 공장에서 왔는지 직관적으로 이해하도록 돕는다.</div>
+                        <br>
+                        <div class="text-bullet">▪ 짝 활동을 통해 라벨 속 감미료 이름을 상호 협력하여 찾도록 안내한다.</div>
+                    </td>
+                </tr>
+
+                <!-- 마무리 -->
+                <tr>
+                    <th class="font-normal text-center">마무리<br><span class="text-[9pt]">(10분)</span></th>
+                    <td class="editable align-top" id="c-wrap-act">
+                        <div class="text-main-point">◎ 배운 내용 복습 OX 퀴즈</div>
+                        <div class="text-bullet">- 1. 제로 콜라에 들어있는 수크랄로스는 자연에서 뽑아낸 성분이다. (X - 인공감미료)</div>
+                        <div class="text-bullet">- 2. 대체당은 칼로리가 없으므로 물 대신 매일 마음껏 마셔도 좋다. (X - 단맛 중독, 배앓이 주의)</div>
+                        
+                        <div class="text-main-point mt-3">◎ 실천 다짐 및 차시 예고</div>
+                        <div class="text-bullet">- '목마를 땐 제로 음료 대신 물 마시기' 등 건강한 식생활 한 줄 약속 발표하기</div>
+                        <div class="text-bullet">- 다음 시간 배울 내용 안내 (건강한 간식 만들기)</div>
+                    </td>
+                    <td class="editable align-top text-sm" id="c-wrap-note">
+                        <div class="text-bullet">▪ 자료: OX 피켓 또는 활동지 뒷면 활용</div>
+                        <br>
+                        <div class="text-bullet">▪ 오답 문항은 학생이 직접 올바른 실천 행동으로 수정하여 발표하도록 유도한다.</div>
+                    </td>
+                </tr>
+
+                <!-- 지도상의 유의점 -->
+                <tr>
+                    <th class="font-normal text-center">지도상의<br>유의점</th>
+                    <td colspan="2" class="editable text-sm" id="c-footer-note">
+                        1. 제로 간식을 완전히 배제하기보다는, 영양 표시를 능동적으로 판별하고 물이나 제철 과일 등 건강한 대체 식품을 스스로 선택할 수 있는 실천적 역량 강화에 초점을 둔다.<br>
+                        2. 학생들이 불안감을 갖지 않도록 식약처의 허가를 받은 안전한 물질임을 알리되, 과다 섭취 시의 부작용을 객관적으로 전달한다.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 2페이지: 학생용 탐구 활동지                -->
+    <!-- ========================================== -->
+    <div class="a4-container page-break relative bg-white">
+        
+        <div class="border-b-4 border-slate-800 pb-4 mb-6 flex justify-between items-end">
+            <div>
+                <span class="inline-block bg-slate-800 text-white px-3 py-1 text-sm font-bold editable">비밀 수사 파일 📁</span>
+                <h1 class="text-3xl font-black text-slate-800 mt-2 editable flex items-center">
+                    <span class="text-4xl mr-2">🕵️‍♂️</span> 단맛 탐정단 조사 활동지
+                </h1>
+            </div>
+            <div class="text-base font-bold text-slate-800 text-right">
+                <span class="editable">5학년 ( &nbsp; )반 ( &nbsp; )번</span><br>
+                <div class="mt-2">이름 : ( <span class="inline-block w-24 border-b-2 border-slate-400"></span> )</div>
+            </div>
+        </div>
+
+        <!-- 1. 수사 가이드 -->
+        <div class="mb-8">
+            <h2 class="text-xl font-bold text-blue-700 mb-3 flex items-center editable">
+                <span class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 text-sm">1</span> 
+                용의자 브리핑 (기억해 두세요!)
+            </h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="border-2 border-red-300 rounded-lg p-4 bg-red-50">
+                    <h3 class="font-bold text-red-700 text-lg mb-2 text-center border-b border-red-200 pb-2 editable">🧪 공장 파 (인공감미료)</h3>
+                    <ul class="text-base space-y-2 mt-2 editable text-slate-700">
+                        <li>• <strong>수크랄로스:</strong> 설탕보다 600배 단맛!</li>
+                        <li>• <strong>아스파탐:</strong> 제로 탄산음료에 많이 쓰임</li>
+                    </ul>
+                </div>
+                <div class="border-2 border-green-300 rounded-lg p-4 bg-green-50">
+                    <h3 class="font-bold text-green-700 text-lg mb-2 text-center border-b border-green-200 pb-2 editable">🌿 자연 파 (천연대체당)</h3>
+                    <ul class="text-base space-y-2 mt-2 editable text-slate-700">
+                        <li>• <strong>스테비아:</strong> 국화꽃 잎에서 뽑았어요.</li>
+                        <li>• <strong>알룰로스:</strong> 무화과, 포도 성분이에요.</li>
+                        <li>• <strong>자일리톨:</strong> 자작나무 추출, 껌에 쓰여요.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 수사 기록장 -->
+        <div class="mb-8">
+            <h2 class="text-xl font-bold text-purple-700 mb-3 flex items-center editable">
+                <span class="bg-purple-100 text-purple-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 text-sm">2</span> 
+                라벨 속 가짜 단맛 검거 (수사 기록)
+            </h2>
+            <p class="text-base text-slate-600 mb-2 editable">🔎 간식 포장지 뒷면 <strong>'원재료명'</strong>에서 대체당 이름을 찾아 3가지를 기록해 주세요.</p>
+            
+            <table class="w-full text-base border-2 border-slate-400 border-collapse">
+                <thead>
+                    <tr class="bg-purple-50">
+                        <th class="border border-slate-400 py-3 px-2 w-1/3 font-bold text-purple-900">간식 이름</th>
+                        <th class="border border-slate-400 py-3 px-2 w-1/3 font-bold text-purple-900">발견한 대체당 이름</th>
+                        <th class="border border-slate-400 py-3 px-2 w-1/3 font-bold text-purple-900">어떤 종류인가요? (✔표)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-slate-50 text-slate-500 text-sm">
+                        <td class="border border-slate-400 p-3 text-center">(예시) ○○ 제로 아이스티</td>
+                        <td class="border border-slate-400 p-3 text-center font-bold">수크랄로스</td>
+                        <td class="border border-slate-400 p-3 pl-6">
+                            [ ✔ ] 공장 파    [   ] 자연 파
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 pl-6 text-slate-700 font-medium">
+                            [ &nbsp;&nbsp;&nbsp; ] 공장 파 <br>[ &nbsp;&nbsp;&nbsp; ] 자연 파
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 pl-6 text-slate-700 font-medium">
+                            [ &nbsp;&nbsp;&nbsp; ] 공장 파 <br>[ &nbsp;&nbsp;&nbsp; ] 자연 파
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 h-20"></td>
+                        <td class="border border-slate-400 p-4 pl-6 text-slate-700 font-medium">
+                            [ &nbsp;&nbsp;&nbsp; ] 공장 파 <br>[ &nbsp;&nbsp;&nbsp; ] 자연 파
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 3. 실천 다짐 -->
+        <div>
+            <h2 class="text-xl font-bold text-orange-700 mb-3 flex items-center editable">
+                <span class="bg-orange-100 text-orange-800 rounded-full w-6 h-6 flex items-center justify-center mr-2 text-sm">3</span> 
+                건강한 미각을 위한 나의 다짐!
+            </h2>
+            <div class="border-2 border-orange-300 rounded-lg p-6 relative bg-orange-50/30">
+                <div class="absolute -top-4 right-6 text-4xl">💡</div>
+                <p class="text-slate-700 font-medium mb-6 editable leading-relaxed text-base">
+                    칼로리가 없다고 제로 간식을 너무 많이 먹으면 단 것을 계속 먹고 싶은 <strong>'단맛 중독'</strong>에 빠지거나 <strong>복통(설사)</strong>을 일으킬 수 있습니다. 건강을 위해 앞으로 어떻게 할지 다짐을 적어보세요!
+                </p>
+                <div class="text-lg font-bold text-slate-800 leading-loose">
+                    "나는 목이 마를 때 제로 음료수 대신 <span class="inline-block w-48 border-b-2 border-slate-800 text-center text-orange-600">물</span> 을/를 마시겠습니다!"
+                    <br>
+                    <span class="inline-block w-full border-b border-dashed border-slate-400 mt-6"></span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Script for Application Logic -->
+    <script>
+        let isEditMode = false;
+        
+        // 페이지 로드 시 저장된 데이터 불러오기
+        window.onload = function() {
+            loadContent();
+        }
+
+        function toggleEditMode() {
+            if (!isEditMode) {
+                const password = prompt("편집 모드를 켜려면 비밀번호를 입력하세요. (초기비밀번호: 7817)");
+                
+                if (password === "7817") {
+                    isEditMode = true;
+                    document.body.classList.add('edit-mode');
+                    
+                    const editableFields = document.querySelectorAll('.editable');
+                    editableFields.forEach(field => {
+                        field.setAttribute('contenteditable', 'true');
+                    });
+                    alert("편집 모드가 활성화되었습니다. 노란색 배경 영역을 클릭하여 내용을 수정하세요.");
+                } else if (password !== null) {
+                    alert("비밀번호가 일치하지 않습니다.");
+                }
+            } else {
+                setReadOnly();
+            }
+        }
+
+        function setReadOnly() {
+            isEditMode = false;
+            document.body.classList.remove('edit-mode');
+            
+            const editableFields = document.querySelectorAll('.editable');
+            editableFields.forEach(field => {
+                field.setAttribute('contenteditable', 'false');
+            });
+        }
+
+        function saveContent() {
+            const editables = document.querySelectorAll('.editable');
+            const contentData = {};
+            
+            editables.forEach((el, index) => {
+                const id = el.id || 'edit_' + index;
+                el.id = id; // id가 없으면 생성
+                contentData[id] = el.innerHTML;
+            });
+            
+            localStorage.setItem('lessonPlanData', JSON.stringify(contentData));
+            alert("수정된 내용이 브라우저에 임시저장되었습니다.");
+        }
+
+        function loadContent() {
+            const savedData = localStorage.getItem('lessonPlanData');
+            if (savedData) {
+                const contentData = JSON.parse(savedData);
+                for (const id in contentData) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = contentData[id];
+                    }
+                }
+            }
+        }
+
+        function restoreDefault() {
+            if (confirm("저장된 내용을 지우고 원래 기본값으로 복원하시겠습니까?")) {
+                localStorage.removeItem('lessonPlanData');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
