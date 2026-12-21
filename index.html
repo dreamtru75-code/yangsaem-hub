@@ -993,6 +993,13 @@ try{if(!localStorage.getItem(KEY+"-m144")){
   if(k<0){apps.forEach((a,j)=>{if(a.c==="허브꾸러미")k=j})}
   if(k<0)apps.push(y);else apps.splice(k+1,0,y)}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m144","1")}}catch(e){}
+try{if(!localStorage.getItem(KEY+"-m145")){
+ const U="https://probable-butterfly-740.notion.site/2d5c01ceac4380729b11f146b992e876?v=2d5c01ceac43816bbb6f000c3ed19cf0&source=copy_link";
+ if(!apps.some(a=>a.c==="참고사이트"&&a.n==="노션")){
+  const x={n:"노션",c:"참고사이트",e:"📝",items:[{u:U,name:""}]};
+  const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
+  if(ev>=0)apps.splice(ev,0,x);else{let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});if(last<0)apps.push(x);else apps.splice(last+1,0,x)}}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m145","1")}}catch(e){}
 /* 항상 확인: 저장된 정보에 빠진 필수 링크를 채움 (한 번만 실행되는 표시와 무관) */
 try{(function(){let ch=false;
  [["음식물의 소화","https://digest.dikin.workers.dev/","내 몸속 미로 여행 (퀴즈)"]].forEach(([n,u,t])=>{
@@ -1218,6 +1225,6 @@ render();
  init();
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/14 20시 O</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/21 13시 P</div>
 </body>
 </html>
