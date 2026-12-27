@@ -1020,7 +1020,7 @@ try{if(!localStorage.getItem(KEY+"-m147")){
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m147","1")}}catch(e){}
 /* 허브꾸러미: 잼스 저장소 삭제, 그 자리에 핸드폰 노트 추가 */
 try{if(!localStorage.getItem(KEY+"-m151")){
- const U="https://claude.ai/artifact/EMacgvtz36Zcqae4dYWDha",C="허브꾸러미";
+ const U="https://claude.ai/artifact/VzYHozvRhgqkGmegRiZog2",C="허브꾸러미";
  const x={n:"핸드폰 노트",c:C,e:"📱",items:[{u:U,name:""}]};
  const has=apps.some(a=>(a.items||[]).some(i=>i.u===U));
  let k=apps.findIndex(a=>a.c===C&&a.n==="잼스 저장소");
@@ -1261,6 +1261,6 @@ render();
  init();
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 21시 V</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 21시 W</div>
 </body>
 </html>
