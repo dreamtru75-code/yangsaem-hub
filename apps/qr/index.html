@@ -2589,7 +2589,7 @@ function showBigAll(){many=true;openBoard()}
 const FLOAT_CSS=`*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;align-items:center;background:#fff;color:#2b2350;font-family:Jua,"Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;padding:4px}
 b{font-weight:400;font-size:clamp(14px,7vw,34px);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
 #h{width:40px;min-width:0;height:44px;border:0;background:none;padding:0;cursor:nwse-resize;touch-action:none;position:fixed;right:0;bottom:0}#h::after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border:solid #1f6f8b;border-width:0 4px 4px 0}#q{flex:1;min-height:0;width:100%}#q svg{display:block;width:100%;height:100%}
-p{margin:0 0 3px;font:13px "Noto Sans KR","Malgun Gothic",sans-serif;color:#7a4e00;flex:none}nav{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:100%;justify-content:center;padding-right:36px}button{font:15px "Noto Sans KR","Malgun Gothic",sans-serif;min-width:44px;height:36px;padding:0 8px;border:1px solid #dfe3f2;border-radius:8px;background:#fff;color:inherit;cursor:pointer}#fd{color:#a52a1c}[hidden]{display:none!important}`;
+p{margin:0 0 3px;font:13px "Noto Sans KR","Malgun Gothic",sans-serif;color:#7a4e00;flex:none}nav{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:100%;justify-content:center;padding-right:36px}button{font:15px "Noto Sans KR","Malgun Gothic",sans-serif;min-width:44px;height:36px;padding:0 8px;border:1px solid #dfe3f2;border-radius:8px;background:#fff;color:inherit;cursor:pointer}#fd{color:#a52a1c}nav button:not(#h){opacity:0}body.on nav button:not(#h){opacity:1;pointer-events:auto}[hidden]{display:none!important}`;
 let fw=null,floatAt=0,floatAll=false;
 const SMALL="QR코드가 작아요. 모서리를 끌어서 키워 주세요.";
 function floatDims(){
@@ -2632,6 +2632,13 @@ async function float(i,all=false){
   d.getElementById("small").textContent=SMALL;drawFloat();if(Math.hypot(dx,dy)>5)resize(f.w+dx,f.h+dy)};
  h.onpointercancel=()=>{from=null;d.getElementById("small").textContent=SMALL;drawFloat()};
  on("fp",()=>{floatAt--;drawFloat()});on("fn",()=>{floatAt++;drawFloat()});on("fd",()=>{if(ready.length)removeItem(ready[floatAt].src)});on("fz",undo);on("fa",()=>{floatAll=true;drawFloat()});on("fs",()=>size(1/1.3));on("fb",()=>size(1.3));
+ /* 학생이 보는 화면이라 단추는 평소에 숨김. 마우스를 올리거나 한 번 누르면 나타나고, 그 첫 누름은 단추를 실행하지 않음 */
+ let offTimer,wasOn=false;
+ const show=()=>{d.body.classList.add("on");clearTimeout(offTimer);offTimer=w.setTimeout(()=>d.body.classList.remove("on"),5000)};
+ d.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")show()},true);
+ d.addEventListener("pointerdown",()=>{wasOn=d.body.classList.contains("on");show()},true);
+ d.addEventListener("click",e=>{if(!wasOn&&e.detail){e.stopPropagation();e.preventDefault()}},true);
+ d.documentElement.addEventListener("mouseleave",()=>d.body.classList.remove("on"));
  w.addEventListener("resize",()=>{state.fsize[floatAll?"all":"one"]=[w.innerWidth,w.innerHeight];save();drawFloat()});
  w.addEventListener("pagehide",()=>{if(fw===w)fw=null});
  drawFloat();
