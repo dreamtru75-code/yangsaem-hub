@@ -1000,13 +1000,14 @@ try{if(!localStorage.getItem(KEY+"-m145")){
   const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
   if(ev>=0)apps.splice(ev,0,x);else{let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});if(last<0)apps.push(x);else apps.splice(last+1,0,x)}}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m145","1")}}catch(e){}
-/* QR코드 만들기 (허브꾸러미 끝) */
+/* QR코드 만들기: 스마트 판서앱 다음 (수업앱 > 수업 도구) */
 try{if(!localStorage.getItem(KEY+"-m146")){
- const U="apps/qr/";
+ const U="apps/qr/",G="🧰 수업 도구";
  if(!apps.some(a=>(a.items||[]).some(i=>i.u===U))){
-  let last=-1;apps.forEach((a,k)=>{if(a.c==="허브꾸러미")last=k});
-  const x={n:"QR코드 만들기",c:"허브꾸러미",e:"🔳",items:[{u:U,name:""}]};
-  if(last<0)apps.push(x);else apps.splice(last+1,0,x)}
+  let k=apps.findIndex(a=>a.n==="스마트 판서앱"&&a.c==="수업앱"&&a.g===G);
+  if(k<0)apps.forEach((a,j)=>{if(a.c==="수업앱"&&a.g===G)k=j});
+  const x={n:"QR코드 만들기",c:"수업앱",g:G,e:"🔳",items:[{u:U,name:""}]};
+  if(k<0)apps.push(x);else apps.splice(k+1,0,x)}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m146","1")}}catch(e){}
 /* 항상 확인: 저장된 정보에 빠진 필수 링크를 채움 (한 번만 실행되는 표시와 무관) */
 try{(function(){let ch=false;
