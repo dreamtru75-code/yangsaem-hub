@@ -1060,6 +1060,15 @@ try{if(!localStorage.getItem(KEY+"-m152")){
   const x={n:"식품첨가물 상호작용 활동지",c:"수업앱",g:G,e:"✏️",items:[{u:U,name:""}]};
   if(k<0)apps.push(x);else apps.splice(k+1,0,x)}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m152","1")}}catch(e){}
+/* 식품첨가물 캔바 PPT (상호작용 활동지 바로 옆) */
+try{if(!localStorage.getItem(KEY+"-m153")){
+ const U="https://canva.link/8vfc2wfy1uudvtm",G="🏷️ 영양표시·식품첨가물";
+ if(!apps.some(a=>(a.items||[]).some(i=>i.u===U))){
+  let k=apps.findIndex(a=>(a.items||[]).some(i=>i.u==="apps/additive-worksheet/"));
+  if(k<0)apps.forEach((a,j)=>{if(a.c==="수업앱"&&a.g===G)k=j});
+  const x={n:"캔바PPT",c:"수업앱",g:G,e:"📽️",items:[{u:U,name:"캔바 PPT"}]};
+  if(k<0)apps.push(x);else apps.splice(k+1,0,x)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m153","1")}}catch(e){}
 /* 항상 확인: 저장된 정보에 빠진 필수 링크를 채움 (한 번만 실행되는 표시와 무관) */
 try{(function(){let ch=false;
  [["음식물의 소화","https://digest.dikin.workers.dev/","내 몸속 미로 여행 (퀴즈)"]].forEach(([n,u,t])=>{
@@ -1285,6 +1294,6 @@ render();
  init();
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 21시 Z</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 22시 A</div>
 </body>
 </html>
