@@ -1018,6 +1018,15 @@ try{if(!localStorage.getItem(KEY+"-m147")){
   rest.forEach((a,j)=>{if(a.c==="수업앱"&&a.g===T)k=j});
   rest.splice(k+1,0,...bk);apps.splice(0,apps.length,...rest)}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m147","1")}}catch(e){}
+/* 허브꾸러미: 잼스 저장소 삭제, 그 자리에 핸드폰 노트 추가 */
+try{if(!localStorage.getItem(KEY+"-m151")){
+ const U="https://claude.ai/artifact/EMacgvtz36Zcqae4dYWDha",C="허브꾸러미";
+ const x={n:"핸드폰 노트",c:C,e:"📱",items:[{u:U,name:""}]};
+ const has=apps.some(a=>(a.items||[]).some(i=>i.u===U));
+ let k=apps.findIndex(a=>a.c===C&&a.n==="잼스 저장소");
+ if(k>=0)apps.splice(k,1,...(has?[]:[x]));
+ else if(!has){apps.forEach((a,j)=>{if(a.c===C)k=j});if(k<0)apps.push(x);else apps.splice(k+1,0,x)}
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m151","1")}}catch(e){}
 /* 수업 도구: Mizou챗봇 삭제, 그 자리에 Brisk 추가 */
 try{if(!localStorage.getItem(KEY+"-m148")){
  const U="https://www.briskteaching.com/",G="🧰 수업 도구";
@@ -1252,6 +1261,6 @@ render();
  init();
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 21시 S</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/27 21시 V</div>
 </body>
 </html>
