@@ -51,11 +51,15 @@ h2{margin:0 0 4px;font-size:21px}
 .card h3{margin:0 0 6px;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
 .card svg{width:100%;max-width:260px;height:auto;margin:0 auto;display:block}
 .addr{margin:6px 0 12px;font-size:12px;color:var(--sub);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.acts{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts{margin-top:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .acts .btn{padding:9px 4px}
 .acts .btn:first-child{grid-column:1/-1}
 
 .empty{padding:60px 20px;text-align:center;color:var(--sub);border:2px dashed #c4d8e6;border-radius:16px}
+.box .rm{position:absolute;right:0;bottom:calc(100% + 2px);min-width:44px;height:32px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--err);font-size:14px;opacity:0;cursor:pointer}
+.box:hover .rm,.box.held .rm,.box.sel .rm,.rm:focus-visible{opacity:1}
+.box.sel .hd{opacity:1}
+#toast button{margin-left:12px;border:1px solid #fff8;border-radius:8px;background:none;color:#fff;padding:4px 12px;font-weight:700}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw}
 dialog.big{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink)}
 .bigin{height:100%;display:flex;flex-direction:column;padding:10px;text-align:center}
@@ -103,13 +107,13 @@ dialog.big{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:n
    <label><input type="checkbox" id="fill">같은 QR로 한 장 채우기</label>
    <button class="btn main" id="print">인쇄하기</button>
   </div>
-  <div class="bar all" id="allbar"><span>여러 개를 한 화면에</span><button class="btn" id="allfloat">모두 칠판에 작게 띄우기</button><button class="btn" id="allbig">모두 크게 보기</button></div>
+  <div class="bar all" id="allbar"><span>여러 개를 한 화면에</span><button class="btn" id="allfloat">모두 칠판에 작게 띄우기</button><button class="btn" id="allbig">모두 크게 보기</button><button class="link" id="allclear">모두 지우기</button></div>
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty">왼쪽 칸에 주소를 넣으면<br>여기에 QR코드가 나타나요.</div>
  </section>
 </div>
 <dialog class="big" id="big" aria-label="QR코드 크게 보기"><div class="bigin"><div id="board"></div><p class="small" id="bigsmall"></p>
- <div class="nav"><button class="btn" id="prev">이전</button><button class="btn" id="reset">처음 배치로</button><button class="btn" id="bigall">모두 보기</button><button class="btn main" id="close">닫기</button><button class="btn" id="next">다음</button></div></div></dialog>
+ <div class="nav"><button class="btn" id="prev">이전</button><button class="btn" id="undo" hidden>삭제 되돌리기</button><button class="btn" id="reset">처음 배치로</button><button class="btn" id="bigall">모두 보기</button><button class="btn main" id="close">닫기</button><button class="btn" id="next">다음</button></div></div></dialog>
 <div id="sheets" aria-hidden="true"></div>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -2425,7 +2429,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 let toastTimer;
-function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3000)}
+function toast(t,ms=3000){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,ms)}
 
 /* 넣은 글자를 QR에 담을 내용으로 바꾸고, 학생 기기에서 안 열릴 주소를 미리 알려 줌 */
 function check(raw){
@@ -2531,14 +2535,15 @@ function layoutGrid(box,pick){
 const EDGE=24,MIN=70;
 const nameH=w=>Math.max(14,Math.min(60,w*.11))*1.35;
 function drawBoard(){
- const bd=$("board"),W=bd.clientWidth,H=bd.clientHeight,list=many?ready:[ready[bigAt]],kind=many?"all":"one";
+ const bd=$("board"),W=bd.clientWidth,H=bd.clientHeight,list=many?ready:ready.slice(bigAt,bigAt+1),kind=many?"all":"one";
+ if(!list.length){bd.replaceChildren();$("bigsmall").textContent="남은 QR코드가 없어요.";$("prev").hidden=$("next").hidden=$("bigall").hidden=$("reset").hidden=true;return}
  const sig=many?JSON.stringify(ready.map(c=>c.text)):"",g=bestGrid(W-EDGE*2,H-EDGE*2,list.length);
  const old=state.boards[kind],saved=old&&old.sig===sig&&Array.isArray(old.p)&&old.p.length===list.length?old.p:null,unit=Math.min(W,H);
  const pos=list.map((c,i)=>{
   if(saved){const [x,y,w]=saved[i];return{x:x*W,y:y*H,w:w*unit}}
   const w=Math.max(MIN,g.size-(many?EDGE:0)),top=EDGE+Math.floor(i/g.cols)*g.ch;
   return{x:EDGE+(i%g.cols)*g.cw+(g.cw-w)/2,y:top+(g.ch-w-nameH(w))/2+nameH(w),w}});
- const note=()=>{$("bigsmall").textContent=list.some((c,i)=>tooSmall(c,pos[i].w))?"작은 QR코드가 있어서 멀리서는 안 찍힐 수 있어요. 모서리를 끌어서 키워 주세요.":"QR코드를 끌면 옮겨지고, 모서리를 끌면 크기가 바뀌어요."};
+ const note=()=>{$("bigsmall").textContent=list.some((c,i)=>tooSmall(c,pos[i].w))?"작은 QR코드가 있어서 멀리서는 안 찍힐 수 있어요. 모서리를 끌어서 키워 주세요.":"QR코드를 끌면 옮겨지고, 모서리를 끌면 크기가 바뀌어요. 누르면 삭제 단추가 나와요."};
  const keep=()=>{state.boards[kind]={sig,p:pos.map(o=>[o.x/W,o.y/H,o.w/unit])};save();$("reset").hidden=false};
  $("reset").hidden=!saved;
  bd.replaceChildren(...list.map((c,i)=>{
@@ -2548,11 +2553,12 @@ function drawBoard(){
    o.x=Math.max(EDGE,Math.min(o.x,W-EDGE-o.w));o.y=Math.max(EDGE/2+nameH(o.w),Math.min(o.y,H-EDGE-o.w));
    box.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.w}px`;nm.style.fontSize=nameH(o.w)/1.35+"px"};
   box.append(svg(c.q),nm,...["nw","ne","sw","se"].map(k=>{const h=el("div","hd "+k);h.dataset.k=k;return h}));
+  const rm=el("button","rm","삭제");rm.setAttribute("aria-label",`${nm.textContent||"QR코드"} 삭제`);rm.onclick=()=>removeItem(c.src);box.append(rm);
   let drag=null;
   box.onpointerdown=e=>{
-   if(drag||e.button)return;e.preventDefault();
+   if(drag||e.button||e.target===rm)return;e.preventDefault();
    drag={id:e.pointerId,k:e.target.dataset.k||"",px:e.clientX,py:e.clientY,x:o.x,y:o.y,w:o.w,moved:false};
-   box.setPointerCapture(e.pointerId);bd.append(box);box.classList.add("held")};
+   box.setPointerCapture(e.pointerId);bd.append(box);[...bd.children].forEach(b=>b.classList.toggle("sel",b===box));box.classList.add("held")};
   box.onpointermove=e=>{
    if(!drag||e.pointerId!==drag.id)return;
    const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
@@ -2570,7 +2576,7 @@ function drawBoard(){
   box.onpointerup=box.onpointercancel=e=>{
    if(!drag||e.pointerId!==drag.id)return;
    const d=drag;drag=null;box.classList.remove("held");
-   if(d.moved)keep();else if(many&&!d.k&&e.type==="pointerup")showBig(i)};
+   if(d.moved)keep()};
   place();return box}));
  note();
  $("prev").hidden=$("next").hidden=$("bigall").hidden=many||ready.length<2;
@@ -2582,16 +2588,19 @@ function showBigAll(){many=true;openBoard()}
 /* 칠판에 작게 띄우기: 다른 프로그램 위에 떠 있는 작은 창 (크롬·엣지). 창은 끌어서 옮기고, 버튼으로 크기를 바꿈 */
 const FLOAT_CSS=`*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;align-items:center;background:#fff;color:#2b2350;font-family:Jua,"Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;padding:4px}
 b{font-weight:400;font-size:clamp(14px,7vw,34px);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
-#h{width:44px;height:36px;border:0;background:none;padding:0;cursor:nwse-resize;touch-action:none;position:relative}#h::after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border:solid #1f6f8b;border-width:0 4px 4px 0}#q{flex:1;min-height:0;width:100%}#q svg{display:block;width:100%;height:100%}
-p{margin:0 0 3px;font:13px "Noto Sans KR","Malgun Gothic",sans-serif;color:#7a4e00;flex:none}nav{display:flex;gap:4px;flex:none;width:100%;justify-content:center}#h{margin-left:auto}#fp{margin-left:auto}#fs:first-child{margin-left:auto}button{font:15px "Noto Sans KR","Malgun Gothic",sans-serif;min-width:44px;height:36px;padding:0 8px;border:1px solid #dfe3f2;border-radius:8px;background:#fff;color:inherit;cursor:pointer}[hidden]{display:none!important}`;
+#h{width:40px;min-width:0;height:44px;border:0;background:none;padding:0;cursor:nwse-resize;touch-action:none;position:fixed;right:0;bottom:0}#h::after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border:solid #1f6f8b;border-width:0 4px 4px 0}#q{flex:1;min-height:0;width:100%}#q svg{display:block;width:100%;height:100%}
+p{margin:0 0 3px;font:13px "Noto Sans KR","Malgun Gothic",sans-serif;color:#7a4e00;flex:none}nav{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:100%;justify-content:center;padding-right:36px}button{font:15px "Noto Sans KR","Malgun Gothic",sans-serif;min-width:44px;height:36px;padding:0 8px;border:1px solid #dfe3f2;border-radius:8px;background:#fff;color:inherit;cursor:pointer}#fd{color:#a52a1c}[hidden]{display:none!important}`;
 let fw=null,floatAt=0,floatAll=false;
 const SMALL="QR코드가 작아요. 모서리를 끌어서 키워 주세요.";
 function floatDims(){
  const v=state.fsize[floatAll?"all":"one"];
- return Array.isArray(v)&&v.every(n=>n>=120&&n<=4000)?v:floatAll?[520,460]:[280,340];
+ return Array.isArray(v)&&v.every(n=>n>=120&&n<=4000)?v:floatAll?[520,460]:[360,430];
 }
 function drawFloat(){
- if(!fw||fw.closed||!ready.length)return;
+ if(!fw||fw.closed)return;
+ fw.document.getElementById("fz").hidden=!undoData;fw.document.getElementById("fd").hidden=!ready.length||(floatAll&&ready.length>1);
+ if(!ready.length){fw.document.getElementById("q").replaceChildren();fw.document.getElementById("name").textContent="QR코드가 없어요";
+  fw.document.getElementById("name").hidden=false;for(const k of["fp","fn","fa","small"])fw.document.getElementById(k).hidden=true;return}
  floatAt=(floatAt+ready.length)%ready.length;const c=ready[floatAt],d=fw.document,all=floatAll&&ready.length>1;
  d.getElementById("fp").hidden=d.getElementById("fn").hidden=all||ready.length<2;
  d.getElementById("fa").hidden=all||ready.length<2;d.getElementById("small").hidden=true;
@@ -2611,7 +2620,7 @@ async function float(i,all=false){
  if(!fw){toast("작은 창을 띄우지 못했어요. 크롬이나 엣지에서 열어 주세요.");return}
  const d=fw.document,st=d.createElement("style");st.textContent=FLOAT_CSS;d.title="QR코드";d.documentElement.lang="ko";
  const font=d.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Jua&display=swap";d.head.replaceChildren(st,font);
- d.body.innerHTML='<b id="name"></b><div id="q"></div><p id="small">'+SMALL+'</p><nav><button id="fp">이전</button><button id="fs">작게</button><button id="fb">크게</button><button id="fa">모두</button><button id="fn">다음</button><button id="h" aria-label="끌어서 크기 바꾸기"></button></nav>';
+ d.body.innerHTML='<b id="name"></b><div id="q"></div><p id="small">'+SMALL+'</p><nav><button id="fp">이전</button><button id="fs">작게</button><button id="fb">크게</button><button id="fa">모두</button><button id="fd">삭제</button><button id="fz">되돌리기</button><button id="fn">다음</button><button id="h" aria-label="끌어서 크기 바꾸기"></button></nav>';
  const w=fw,on=(id,f)=>d.getElementById(id).onclick=f;
  const resize=(W,H)=>{try{w.resizeTo(Math.round(Math.max(220,Math.min(W,screen.availWidth))),Math.round(Math.max(260,Math.min(H,screen.availHeight))))}catch(e){}};
  const size=k=>resize(w.outerWidth*k,w.outerHeight*k);
@@ -2622,14 +2631,14 @@ async function float(i,all=false){
  h.onpointerup=e=>{if(!from)return;const f=from,dx=e.screenX-f.x,dy=e.screenY-f.y;from=null;
   d.getElementById("small").textContent=SMALL;drawFloat();if(Math.hypot(dx,dy)>5)resize(f.w+dx,f.h+dy)};
  h.onpointercancel=()=>{from=null;d.getElementById("small").textContent=SMALL;drawFloat()};
- on("fp",()=>{floatAt--;drawFloat()});on("fn",()=>{floatAt++;drawFloat()});on("fa",()=>{floatAll=true;drawFloat()});on("fs",()=>size(1/1.3));on("fb",()=>size(1.3));
+ on("fp",()=>{floatAt--;drawFloat()});on("fn",()=>{floatAt++;drawFloat()});on("fd",()=>{if(ready.length)removeItem(ready[floatAt].src)});on("fz",undo);on("fa",()=>{floatAll=true;drawFloat()});on("fs",()=>size(1/1.3));on("fb",()=>size(1.3));
  w.addEventListener("resize",()=>{state.fsize[floatAll?"all":"one"]=[w.innerWidth,w.innerHeight];save();drawFloat()});
  w.addEventListener("pagehide",()=>{if(fw===w)fw=null});
  drawFloat();
  toast(onTop?"창 윗부분을 끌면 옮겨지고, 모서리를 끌면 크기가 바뀌어요.":"작은 창을 띄웠어요. 다른 창을 누르면 뒤로 갈 수 있어요.");
 }
 function renderCards(){
- const built=state.items.map(build);ready=built.filter(c=>c.q);
+ const built=state.items.map((it,i)=>Object.assign(build(it),{src:i}));ready=built.filter(c=>c.q);
  [...$("items").children].forEach((row,i)=>{
   const m=row.querySelector(".msg"),c=built[i];m.textContent=c.err||c.warn||"";m.hidden=!m.textContent;m.classList.toggle("err",!!c.err)});
  $("cards").replaceChildren(...ready.map((c,i)=>{
@@ -2637,7 +2646,7 @@ function renderCards(){
   if(c.name)card.append(el("h3","",c.name));
   card.append(svg(c.q),el("p","addr",c.text));
   const acts=el("div","acts");
-  [["칠판에 작게 띄우기",()=>float(i)],["크게 보기",()=>showBig(i)],["그림 저장",()=>download(c)],["복사",()=>copy(c)]].forEach(([t,f])=>{const b=el("button","btn",t);b.onclick=f;acts.append(b)});
+  [["칠판에 작게 띄우기",()=>float(i)],["크게 보기",()=>showBig(i)],["그림 저장",()=>download(c)],["복사",()=>copy(c)],["삭제",()=>removeItem(c.src)]].forEach(([t,f])=>{const b=el("button","btn",t);b.onclick=f;acts.append(b)});
   card.append(acts);return card}));
  drawFloat();$("empty").hidden=ready.length>0;$("print").disabled=!ready.length;$("bar").hidden=!ready.length;$("allbar").hidden=ready.length<2;
 }
@@ -2646,7 +2655,7 @@ function renderItems(focus){
   const row=el("div","item"),head=el("div","head");head.append(el("span","",`${i+1}번`));
   if(state.items.length>1||it.n||it.u){
    const del=el("button","link","지우기");del.setAttribute("aria-label",`${i+1}번 지우기`);
-   del.onclick=()=>{state.items.splice(i,1);if(!state.items.length)state.items.push({n:"",u:""});update()};head.append(del)}
+   del.onclick=()=>removeItem(i);head.append(del)}
   const field=(label,key,ph)=>{
    const l=el("label","",label),inp=el("input");inp.value=it[key];inp.placeholder=ph;inp.autocomplete="off";
    if(key==="u"){inp.inputMode="url";inp.spellcheck=false;inp.onpaste=e=>pasteMany(e,i)}
@@ -2671,6 +2680,31 @@ function pasteMany(e,i){
  if(!out[0].n)out[0].n=state.items[i].n;
  state.items.splice(i,1,...out);update();toast(`QR코드 ${out.length}개를 만들었어요.`);
 }
+/* 삭제와 되돌리기. 남은 QR은 칠판 배치를 그대로 유지함 */
+let undoData=null,undoTimer;
+function removeItem(i){
+ const snap=JSON.stringify({items:state.items,boards:state.boards}),b=state.boards.all,k=ready.findIndex(c=>c.src===i);
+ if(b&&k>=0&&Array.isArray(b.p)&&b.p.length===ready.length&&b.sig===JSON.stringify(ready.map(c=>c.text))){
+  b.p.splice(k,1);b.sig=JSON.stringify(ready.filter((c,j)=>j!==k).map(c=>c.text))}
+ if(k>=0&&k<bigAt)bigAt--;if(k>=0&&k<floatAt)floatAt--;
+ state.items.splice(i,1);removed(snap,"QR코드를 지웠어요.");
+}
+function removed(snap,msg){
+ if(!state.items.length)state.items.push({n:"",u:""});
+ undoData=snap;clearTimeout(undoTimer);undoTimer=setTimeout(clearUndo,10000);
+ update();refreshViews();
+ toast(msg,10000);const b=el("button","","되돌리기");b.onclick=undo;$("toast").append(b);
+}
+function clearUndo(){undoData=null;$("undo").hidden=true;drawFloat()}
+function undo(){
+ if(!undoData)return;
+ Object.assign(state,JSON.parse(undoData));undoData=null;clearTimeout(undoTimer);update();refreshViews();toast("되돌렸어요.");
+}
+function refreshViews(){
+ $("undo").hidden=!undoData;
+ if($("big").open){if(!ready.length&&!undoData)$("big").close();else{bigAt=Math.max(0,Math.min(bigAt,ready.length-1));drawBoard()}}
+ drawFloat();
+}
 function update(focus){save();renderItems(focus);renderCards()}
 
 function buildSheets(){
@@ -2694,6 +2728,7 @@ $("per").value=state.per;$("per").onchange=e=>{state.per=e.target.value;save()};
 $("fill").checked=state.fill;$("fill").onchange=e=>{state.fill=e.target.checked;save()};
 $("allbig").onclick=$("bigall").onclick=showBigAll;$("allfloat").onclick=()=>float(0,true);
 window.addEventListener("resize",()=>{if($("big").open)drawBoard()});
+$("undo").onclick=undo;$("allclear").onclick=()=>{const snap=JSON.stringify({items:state.items,boards:state.boards});state.items=[];state.boards={};removed(snap,"모두 지웠어요.")};
 $("reset").onclick=()=>{delete state.boards[many?"all":"one"];save();drawBoard()};
 $("close").onclick=()=>$("big").close();
 $("prev").onclick=()=>showBig(bigAt-1);$("next").onclick=()=>showBig(bigAt+1);
