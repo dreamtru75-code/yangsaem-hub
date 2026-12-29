@@ -994,12 +994,17 @@ try{if(!localStorage.getItem(KEY+"-m144")){
   if(k<0)apps.push(y);else apps.splice(k+1,0,y)}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m144","1")}}catch(e){}
 try{if(!localStorage.getItem(KEY+"-m145")){
- const U="https://probable-butterfly-740.notion.site/2d5c01ceac4380729b11f146b992e876?v=2d5c01ceac43816bbb6f000c3ed19cf0&source=copy_link";
+ const U="https://app.notion.com/p/2d5c01ceac4380729b11f146b992e876?v=2d5c01ceac43816bbb6f000c3ed19cf0&source=copy_link";
  if(!apps.some(a=>a.c==="참고사이트"&&a.n==="노션")){
   const x={n:"노션",c:"참고사이트",e:"📝",items:[{u:U,name:""}]};
   const ev=apps.findIndex(a=>a.c==="참고사이트"&&a.n==="EVPN");
   if(ev>=0)apps.splice(ev,0,x);else{let last=-1;apps.forEach((a,k)=>{if(a.c==="참고사이트")last=k});if(last<0)apps.push(x);else apps.splice(last+1,0,x)}}
  localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m145","1")}}catch(e){}
+/* 참고사이트 노션: 웹 게시가 꺼진 notion.site 주소를 로그인해서 여는 주소로 교체 */
+try{if(!localStorage.getItem(KEY+"-m155")){
+ const U="https://app.notion.com/p/2d5c01ceac4380729b11f146b992e876?v=2d5c01ceac43816bbb6f000c3ed19cf0&source=copy_link",old=/^https?:\/\/probable-butterfly-740\.notion\.site\/2d5c01ceac4380729b11f146b992e876/;
+ apps.forEach(a=>{(a.items||[]).forEach(i=>{if(old.test(i.u||""))i.u=U})});
+ localStorage.setItem(KEY,JSON.stringify(apps));localStorage.setItem(KEY+"-m155","1")}}catch(e){}
 /* QR코드 만들기: 스마트 판서앱 다음 (수업앱 > 수업 도구) */
 try{if(!localStorage.getItem(KEY+"-m146")){
  const U="apps/qr/",G="🧰 수업 도구";
@@ -1299,6 +1304,6 @@ render();
  init();
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/28 14시 B</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font-size:10px;color:#9a8f8a;opacity:.7;pointer-events:none;z-index:1">업데이트 12/29 14시 D</div>
 </body>
 </html>
